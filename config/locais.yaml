@@ -1,0 +1,1197 @@
+meta:
+  version: 1
+  region: estado_am
+  timezone: America/Manaus
+  source_note: 'Municípios: IBGE (API de localidades); as 10 regiões do quadro partem
+    das 9 sub-regiões do estado; coordenadas das sedes: kelvins/municipios-brasileiros
+    (MIT).'
+municipalities:
+  manaus:
+    name: Manaus
+    uf: AM
+  autazes:
+    name: Autazes
+    uf: AM
+  careiro:
+    name: Careiro
+    uf: AM
+  careiro_da_varzea:
+    name: Careiro da Várzea
+    uf: AM
+  iranduba:
+    name: Iranduba
+    uf: AM
+  manacapuru:
+    name: Manacapuru
+    uf: AM
+  manaquiri:
+    name: Manaquiri
+    uf: AM
+  novo_airao:
+    name: Novo Airão
+    uf: AM
+  rio_preto_da_eva:
+    name: Rio Preto da Eva
+    uf: AM
+  presidente_figueiredo:
+    name: Presidente Figueiredo
+    uf: AM
+  coari:
+    name: Coari
+    uf: AM
+  codajas:
+    name: Codajás
+    uf: AM
+  anori:
+    name: Anori
+    uf: AM
+  anama:
+    name: Anamã
+    uf: AM
+  beruri:
+    name: Beruri
+    uf: AM
+  caapiranga:
+    name: Caapiranga
+    uf: AM
+  tefe:
+    name: Tefé
+    uf: AM
+  alvaraes:
+    name: Alvarães
+    uf: AM
+  japura:
+    name: Japurá
+    uf: AM
+  jurua:
+    name: Juruá
+    uf: AM
+  maraa:
+    name: Maraã
+    uf: AM
+  uarini:
+    name: Uarini
+    uf: AM
+  tabatinga:
+    name: Tabatinga
+    uf: AM
+  amatura:
+    name: Amaturá
+    uf: AM
+  atalaia_do_norte:
+    name: Atalaia do Norte
+    uf: AM
+  benjamin_constant:
+    name: Benjamin Constant
+    uf: AM
+  fonte_boa:
+    name: Fonte Boa
+    uf: AM
+  jutai:
+    name: Jutaí
+    uf: AM
+  santo_antonio_do_ica:
+    name: Santo Antônio do Içá
+    uf: AM
+  sao_paulo_de_olivenca:
+    name: São Paulo de Olivença
+    uf: AM
+  tonantins:
+    name: Tonantins
+    uf: AM
+  sao_gabriel_da_cachoeira:
+    name: São Gabriel da Cachoeira
+    uf: AM
+  santa_isabel_do_rio_negro:
+    name: Santa Isabel do Rio Negro
+    uf: AM
+  barcelos:
+    name: Barcelos
+    uf: AM
+  eirunepe:
+    name: Eirunepé
+    uf: AM
+  carauari:
+    name: Carauari
+    uf: AM
+  envira:
+    name: Envira
+    uf: AM
+  guajara:
+    name: Guajará
+    uf: AM
+  ipixuna:
+    name: Ipixuna
+    uf: AM
+  itamarati:
+    name: Itamarati
+    uf: AM
+  labrea:
+    name: Lábrea
+    uf: AM
+  boca_do_acre:
+    name: Boca do Acre
+    uf: AM
+  canutama:
+    name: Canutama
+    uf: AM
+  pauini:
+    name: Pauini
+    uf: AM
+  tapaua:
+    name: Tapauá
+    uf: AM
+  humaita:
+    name: Humaitá
+    uf: AM
+  apui:
+    name: Apuí
+    uf: AM
+  borba:
+    name: Borba
+    uf: AM
+  manicore:
+    name: Manicoré
+    uf: AM
+  novo_aripuana:
+    name: Novo Aripuanã
+    uf: AM
+  itacoatiara:
+    name: Itacoatiara
+    uf: AM
+  itapiranga:
+    name: Itapiranga
+    uf: AM
+  maues:
+    name: Maués
+    uf: AM
+  nova_olinda_do_norte:
+    name: Nova Olinda do Norte
+    uf: AM
+  silves:
+    name: Silves
+    uf: AM
+  urucurituba:
+    name: Urucurituba
+    uf: AM
+  parintins:
+    name: Parintins
+    uf: AM
+  barreirinha:
+    name: Barreirinha
+    uf: AM
+  boa_vista_do_ramos:
+    name: Boa Vista do Ramos
+    uf: AM
+  nhamunda:
+    name: Nhamundá
+    uf: AM
+  sao_sebastiao_do_uatuma:
+    name: São Sebastião do Uatumã
+    uf: AM
+  urucara:
+    name: Urucará
+    uf: AM
+zones:
+  z_grande_manaus:
+    name: Grande Manaus
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_regiao_de_coari:
+    name: Região de Coari
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_medio_solimoes:
+    name: Médio Solimões
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_alto_solimoes:
+    name: Alto Solimões
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_alto_rio_negro:
+    name: Alto Rio Negro
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_vale_do_jurua:
+    name: Vale do Juruá
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_vale_do_purus:
+    name: Vale do Purus
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_vale_do_madeira:
+    name: Vale do Madeira
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_medio_amazonas:
+    name: Médio Amazonas
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+  z_baixo_amazonas:
+    name: Baixo Amazonas
+    municipality: null
+    coastal: false
+    decisions:
+    - chuva
+    - deslocamento
+locations:
+- id: manaus
+  name: Manaus
+  zone: z_grande_manaus
+  municipality: manaus
+  type: city
+  latitude: -3.11866
+  longitude: -60.0212
+  aliases:
+  - Manaus
+  - manaus
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1302603
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: autazes
+  name: Autazes
+  zone: z_grande_manaus
+  municipality: autazes
+  type: city
+  latitude: -3.58574
+  longitude: -59.1256
+  aliases:
+  - Autazes
+  - autazes
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300300
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: careiro
+  name: Careiro
+  zone: z_grande_manaus
+  municipality: careiro
+  type: city
+  latitude: -3.76803
+  longitude: -60.369
+  aliases:
+  - Careiro
+  - careiro
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301100
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: careiro_da_varzea
+  name: Careiro da Várzea
+  zone: z_grande_manaus
+  municipality: careiro_da_varzea
+  type: city
+  latitude: -3.314
+  longitude: -59.5557
+  aliases:
+  - Careiro da Várzea
+  - careiro da varzea
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301159
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: iranduba
+  name: Iranduba
+  zone: z_grande_manaus
+  municipality: iranduba
+  type: city
+  latitude: -3.27479
+  longitude: -60.19
+  aliases:
+  - Iranduba
+  - iranduba
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301852
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: manacapuru
+  name: Manacapuru
+  zone: z_grande_manaus
+  municipality: manacapuru
+  type: city
+  latitude: -3.29066
+  longitude: -60.6216
+  aliases:
+  - Manacapuru
+  - manacapuru
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302504
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: manaquiri
+  name: Manaquiri
+  zone: z_grande_manaus
+  municipality: manaquiri
+  type: city
+  latitude: -3.44078
+  longitude: -60.4612
+  aliases:
+  - Manaquiri
+  - manaquiri
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302553
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: novo_airao
+  name: Novo Airão
+  zone: z_grande_manaus
+  municipality: novo_airao
+  type: city
+  latitude: -2.63637
+  longitude: -60.9434
+  aliases:
+  - Novo Airão
+  - novo airao
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303205
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: rio_preto_da_eva
+  name: Rio Preto da Eva
+  zone: z_grande_manaus
+  municipality: rio_preto_da_eva
+  type: city
+  latitude: -2.7045
+  longitude: -59.6858
+  aliases:
+  - Rio Preto da Eva
+  - rio preto da eva
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303569
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: presidente_figueiredo
+  name: Presidente Figueiredo
+  zone: z_grande_manaus
+  municipality: presidente_figueiredo
+  type: city
+  latitude: -2.02981
+  longitude: -60.0234
+  aliases:
+  - Presidente Figueiredo
+  - presidente figueiredo
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303536
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: coari
+  name: Coari
+  zone: z_regiao_de_coari
+  municipality: coari
+  type: city
+  latitude: -4.09412
+  longitude: -63.1441
+  aliases:
+  - Coari
+  - coari
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1301209
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: codajas
+  name: Codajás
+  zone: z_regiao_de_coari
+  municipality: codajas
+  type: city
+  latitude: -3.83053
+  longitude: -62.0658
+  aliases:
+  - Codajás
+  - codajas
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301308
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: anori
+  name: Anori
+  zone: z_regiao_de_coari
+  municipality: anori
+  type: city
+  latitude: -3.74603
+  longitude: -61.6575
+  aliases:
+  - Anori
+  - anori
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300102
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: anama
+  name: Anamã
+  zone: z_regiao_de_coari
+  municipality: anama
+  type: city
+  latitude: -3.56697
+  longitude: -61.3963
+  aliases:
+  - Anamã
+  - anama
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300086
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: beruri
+  name: Beruri
+  zone: z_regiao_de_coari
+  municipality: beruri
+  type: city
+  latitude: -3.89874
+  longitude: -61.3616
+  aliases:
+  - Beruri
+  - beruri
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300631
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: caapiranga
+  name: Caapiranga
+  zone: z_regiao_de_coari
+  municipality: caapiranga
+  type: city
+  latitude: -3.31537
+  longitude: -61.2206
+  aliases:
+  - Caapiranga
+  - caapiranga
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300839
+  regiao_planejamento: Rio Negro-Solimões
+  fuso_local: UTC-4
+- id: tefe
+  name: Tefé
+  zone: z_medio_solimoes
+  municipality: tefe
+  type: city
+  latitude: -3.36822
+  longitude: -64.7193
+  aliases:
+  - Tefé
+  - tefe
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1304203
+  regiao_planejamento: Triângulo Jutaí-Solimões-Juruá
+  fuso_local: UTC-4
+- id: alvaraes
+  name: Alvarães
+  zone: z_medio_solimoes
+  municipality: alvaraes
+  type: city
+  latitude: -3.22727
+  longitude: -64.8007
+  aliases:
+  - Alvarães
+  - alvaraes
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300029
+  regiao_planejamento: Triângulo Jutaí-Solimões-Juruá
+  fuso_local: UTC-4
+- id: japura
+  name: Japurá
+  zone: z_medio_solimoes
+  municipality: japura
+  type: city
+  latitude: -1.88237
+  longitude: -66.9291
+  aliases:
+  - Japurá
+  - japura
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302108
+  regiao_planejamento: Triângulo Jutaí-Solimões-Juruá
+  fuso_local: UTC-4
+- id: jurua
+  name: Juruá
+  zone: z_medio_solimoes
+  municipality: jurua
+  type: city
+  latitude: -3.48438
+  longitude: -66.0718
+  aliases:
+  - Juruá
+  - jurua
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302207
+  regiao_planejamento: Triângulo Jutaí-Solimões-Juruá
+  fuso_local: UTC-4
+- id: maraa
+  name: Maraã
+  zone: z_medio_solimoes
+  municipality: maraa
+  type: city
+  latitude: -1.85313
+  longitude: -65.573
+  aliases:
+  - Maraã
+  - maraa
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302801
+  regiao_planejamento: Triângulo Jutaí-Solimões-Juruá
+  fuso_local: UTC-4
+- id: uarini
+  name: Uarini
+  zone: z_medio_solimoes
+  municipality: uarini
+  type: city
+  latitude: -2.99609
+  longitude: -65.1133
+  aliases:
+  - Uarini
+  - uarini
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1304260
+  regiao_planejamento: Triângulo Jutaí-Solimões-Juruá
+  fuso_local: UTC-4
+- id: tabatinga
+  name: Tabatinga
+  zone: z_alto_solimoes
+  municipality: tabatinga
+  type: city
+  latitude: -4.2416
+  longitude: -69.9383
+  aliases:
+  - Tabatinga
+  - tabatinga
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1304062
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-5
+- id: amatura
+  name: Amaturá
+  zone: z_alto_solimoes
+  municipality: amatura
+  type: city
+  latitude: -3.37455
+  longitude: -68.2005
+  aliases:
+  - Amaturá
+  - amatura
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300060
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-4
+- id: atalaia_do_norte
+  name: Atalaia do Norte
+  zone: z_alto_solimoes
+  municipality: atalaia_do_norte
+  type: city
+  latitude: -4.37055
+  longitude: -70.1967
+  aliases:
+  - Atalaia do Norte
+  - atalaia do norte
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300201
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-5
+- id: benjamin_constant
+  name: Benjamin Constant
+  zone: z_alto_solimoes
+  municipality: benjamin_constant
+  type: city
+  latitude: -4.37768
+  longitude: -70.0342
+  aliases:
+  - Benjamin Constant
+  - benjamin constant
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300607
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-5
+- id: fonte_boa
+  name: Fonte Boa
+  zone: z_alto_solimoes
+  municipality: fonte_boa
+  type: city
+  latitude: -2.52342
+  longitude: -66.0942
+  aliases:
+  - Fonte Boa
+  - fonte boa
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301605
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-4
+- id: jutai
+  name: Jutaí
+  zone: z_alto_solimoes
+  municipality: jutai
+  type: city
+  latitude: -2.75814
+  longitude: -66.7595
+  aliases:
+  - Jutaí
+  - jutai
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302306
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-5
+- id: santo_antonio_do_ica
+  name: Santo Antônio do Içá
+  zone: z_alto_solimoes
+  municipality: santo_antonio_do_ica
+  type: city
+  latitude: -3.09544
+  longitude: -67.9463
+  aliases:
+  - Santo Antônio do Içá
+  - santo antonio do ica
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303700
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-4
+- id: sao_paulo_de_olivenca
+  name: São Paulo de Olivença
+  zone: z_alto_solimoes
+  municipality: sao_paulo_de_olivenca
+  type: city
+  latitude: -3.47292
+  longitude: -68.9646
+  aliases:
+  - São Paulo de Olivença
+  - sao paulo de olivenca
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303908
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-5
+- id: tonantins
+  name: Tonantins
+  zone: z_alto_solimoes
+  municipality: tonantins
+  type: city
+  latitude: -2.86582
+  longitude: -67.7919
+  aliases:
+  - Tonantins
+  - tonantins
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1304237
+  regiao_planejamento: Alto Solimões
+  fuso_local: UTC-4
+- id: sao_gabriel_da_cachoeira
+  name: São Gabriel da Cachoeira
+  zone: z_alto_rio_negro
+  municipality: sao_gabriel_da_cachoeira
+  type: city
+  latitude: -0.11909
+  longitude: -67.084
+  aliases:
+  - São Gabriel da Cachoeira
+  - sao gabriel da cachoeira
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1303809
+  regiao_planejamento: Alto Rio Negro
+  fuso_local: UTC-4
+- id: santa_isabel_do_rio_negro
+  name: Santa Isabel do Rio Negro
+  zone: z_alto_rio_negro
+  municipality: santa_isabel_do_rio_negro
+  type: city
+  latitude: -0.410824
+  longitude: -65.0092
+  aliases:
+  - Santa Isabel do Rio Negro
+  - santa isabel do rio negro
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303601
+  regiao_planejamento: Alto Rio Negro
+  fuso_local: UTC-4
+- id: barcelos
+  name: Barcelos
+  zone: z_alto_rio_negro
+  municipality: barcelos
+  type: city
+  latitude: -0.983373
+  longitude: -62.9311
+  aliases:
+  - Barcelos
+  - barcelos
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300409
+  regiao_planejamento: Alto Rio Negro
+  fuso_local: UTC-4
+- id: eirunepe
+  name: Eirunepé
+  zone: z_vale_do_jurua
+  municipality: eirunepe
+  type: city
+  latitude: -6.65677
+  longitude: -69.8662
+  aliases:
+  - Eirunepé
+  - eirunepe
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1301407
+  regiao_planejamento: Juruá
+  fuso_local: UTC-5
+- id: carauari
+  name: Carauari
+  zone: z_vale_do_jurua
+  municipality: carauari
+  type: city
+  latitude: -4.88161
+  longitude: -66.9086
+  aliases:
+  - Carauari
+  - carauari
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301001
+  regiao_planejamento: Juruá
+  fuso_local: UTC-4
+- id: envira
+  name: Envira
+  zone: z_vale_do_jurua
+  municipality: envira
+  type: city
+  latitude: -7.43789
+  longitude: -70.0281
+  aliases:
+  - Envira
+  - envira
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301506
+  regiao_planejamento: Juruá
+  fuso_local: UTC-5
+- id: guajara
+  name: Guajará
+  zone: z_vale_do_jurua
+  municipality: guajara
+  type: city
+  latitude: -7.53797
+  longitude: -72.5907
+  aliases:
+  - Guajará
+  - guajara
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301654
+  regiao_planejamento: Juruá
+  fuso_local: UTC-5
+- id: ipixuna
+  name: Ipixuna
+  zone: z_vale_do_jurua
+  municipality: ipixuna
+  type: city
+  latitude: -7.04791
+  longitude: -71.6934
+  aliases:
+  - Ipixuna
+  - ipixuna
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301803
+  regiao_planejamento: Juruá
+  fuso_local: UTC-5
+- id: itamarati
+  name: Itamarati
+  zone: z_vale_do_jurua
+  municipality: itamarati
+  type: city
+  latitude: -6.43852
+  longitude: -68.2437
+  aliases:
+  - Itamarati
+  - itamarati
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1301951
+  regiao_planejamento: Juruá
+  fuso_local: UTC-5
+- id: labrea
+  name: Lábrea
+  zone: z_vale_do_purus
+  municipality: labrea
+  type: city
+  latitude: -7.26413
+  longitude: -64.7948
+  aliases:
+  - Lábrea
+  - labrea
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1302405
+  regiao_planejamento: Purus
+  fuso_local: UTC-4
+- id: boca_do_acre
+  name: Boca do Acre
+  zone: z_vale_do_purus
+  municipality: boca_do_acre
+  type: city
+  latitude: -8.74232
+  longitude: -67.3919
+  aliases:
+  - Boca do Acre
+  - boca do acre
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300706
+  regiao_planejamento: Purus
+  fuso_local: UTC-5
+- id: canutama
+  name: Canutama
+  zone: z_vale_do_purus
+  municipality: canutama
+  type: city
+  latitude: -6.52582
+  longitude: -64.3953
+  aliases:
+  - Canutama
+  - canutama
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300904
+  regiao_planejamento: Purus
+  fuso_local: UTC-4
+- id: pauini
+  name: Pauini
+  zone: z_vale_do_purus
+  municipality: pauini
+  type: city
+  latitude: -7.71311
+  longitude: -66.992
+  aliases:
+  - Pauini
+  - pauini
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303502
+  regiao_planejamento: Purus
+  fuso_local: UTC-5
+- id: tapaua
+  name: Tapauá
+  zone: z_vale_do_purus
+  municipality: tapaua
+  type: city
+  latitude: -5.62085
+  longitude: -63.1808
+  aliases:
+  - Tapauá
+  - tapaua
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1304104
+  regiao_planejamento: Purus
+  fuso_local: UTC-4
+- id: humaita
+  name: Humaitá
+  zone: z_vale_do_madeira
+  municipality: humaita
+  type: city
+  latitude: -7.51171
+  longitude: -63.0327
+  aliases:
+  - Humaitá
+  - humaita
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1301704
+  regiao_planejamento: Madeira
+  fuso_local: UTC-4
+- id: apui
+  name: Apuí
+  zone: z_vale_do_madeira
+  municipality: apui
+  type: city
+  latitude: -7.19409
+  longitude: -59.896
+  aliases:
+  - Apuí
+  - apui
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300144
+  regiao_planejamento: Madeira
+  fuso_local: UTC-4
+- id: borba
+  name: Borba
+  zone: z_vale_do_madeira
+  municipality: borba
+  type: city
+  latitude: -4.39154
+  longitude: -59.5874
+  aliases:
+  - Borba
+  - borba
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300805
+  regiao_planejamento: Madeira
+  fuso_local: UTC-4
+- id: manicore
+  name: Manicoré
+  zone: z_vale_do_madeira
+  municipality: manicore
+  type: city
+  latitude: -5.80462
+  longitude: -61.2895
+  aliases:
+  - Manicoré
+  - manicore
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302702
+  regiao_planejamento: Madeira
+  fuso_local: UTC-4
+- id: novo_aripuana
+  name: Novo Aripuanã
+  zone: z_vale_do_madeira
+  municipality: novo_aripuana
+  type: city
+  latitude: -5.12593
+  longitude: -60.3732
+  aliases:
+  - Novo Aripuanã
+  - novo aripuana
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303304
+  regiao_planejamento: Madeira
+  fuso_local: UTC-4
+- id: itacoatiara
+  name: Itacoatiara
+  zone: z_medio_amazonas
+  municipality: itacoatiara
+  type: city
+  latitude: -3.13861
+  longitude: -58.4449
+  aliases:
+  - Itacoatiara
+  - itacoatiara
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1301902
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: itapiranga
+  name: Itapiranga
+  zone: z_medio_amazonas
+  municipality: itapiranga
+  type: city
+  latitude: -2.74081
+  longitude: -58.0293
+  aliases:
+  - Itapiranga
+  - itapiranga
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302009
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: maues
+  name: Maués
+  zone: z_medio_amazonas
+  municipality: maues
+  type: city
+  latitude: -3.39289
+  longitude: -57.7067
+  aliases:
+  - Maués
+  - maues
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1302900
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: nova_olinda_do_norte
+  name: Nova Olinda do Norte
+  zone: z_medio_amazonas
+  municipality: nova_olinda_do_norte
+  type: city
+  latitude: -3.90037
+  longitude: -59.094
+  aliases:
+  - Nova Olinda do Norte
+  - nova olinda do norte
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303106
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: silves
+  name: Silves
+  zone: z_medio_amazonas
+  municipality: silves
+  type: city
+  latitude: -2.81748
+  longitude: -58.248
+  aliases:
+  - Silves
+  - silves
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1304005
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: urucurituba
+  name: Urucurituba
+  zone: z_medio_amazonas
+  municipality: urucurituba
+  type: city
+  latitude: -3.12841
+  longitude: -58.1496
+  aliases:
+  - Urucurituba
+  - urucurituba
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1304401
+  regiao_planejamento: Médio Amazonas
+  fuso_local: UTC-4
+- id: parintins
+  name: Parintins
+  zone: z_baixo_amazonas
+  municipality: parintins
+  type: city
+  latitude: -2.63741
+  longitude: -56.729
+  aliases:
+  - Parintins
+  - parintins
+  sample_tier: 1
+  spatial_fit: medio
+  ibge: 1303403
+  regiao_planejamento: Baixo Amazonas
+  fuso_local: UTC-4
+- id: barreirinha
+  name: Barreirinha
+  zone: z_baixo_amazonas
+  municipality: barreirinha
+  type: city
+  latitude: -2.79886
+  longitude: -57.0679
+  aliases:
+  - Barreirinha
+  - barreirinha
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300508
+  regiao_planejamento: Baixo Amazonas
+  fuso_local: UTC-4
+- id: boa_vista_do_ramos
+  name: Boa Vista do Ramos
+  zone: z_baixo_amazonas
+  municipality: boa_vista_do_ramos
+  type: city
+  latitude: -2.97409
+  longitude: -57.5873
+  aliases:
+  - Boa Vista do Ramos
+  - boa vista do ramos
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1300680
+  regiao_planejamento: Baixo Amazonas
+  fuso_local: UTC-4
+- id: nhamunda
+  name: Nhamundá
+  zone: z_baixo_amazonas
+  municipality: nhamunda
+  type: city
+  latitude: -2.20793
+  longitude: -56.7112
+  aliases:
+  - Nhamundá
+  - nhamunda
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303007
+  regiao_planejamento: Baixo Amazonas
+  fuso_local: UTC-4
+- id: sao_sebastiao_do_uatuma
+  name: São Sebastião do Uatumã
+  zone: z_baixo_amazonas
+  municipality: sao_sebastiao_do_uatuma
+  type: city
+  latitude: -2.55915
+  longitude: -57.8731
+  aliases:
+  - São Sebastião do Uatumã
+  - sao sebastiao do uatuma
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1303957
+  regiao_planejamento: Baixo Amazonas
+  fuso_local: UTC-4
+- id: urucara
+  name: Urucará
+  zone: z_baixo_amazonas
+  municipality: urucara
+  type: city
+  latitude: -2.52936
+  longitude: -57.7538
+  aliases:
+  - Urucará
+  - urucara
+  sample_tier: 2
+  spatial_fit: medio
+  ibge: 1304302
+  regiao_planejamento: Baixo Amazonas
+  fuso_local: UTC-4
+points_of_interest: {}

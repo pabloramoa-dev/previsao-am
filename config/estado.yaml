@@ -1,0 +1,355 @@
+versao: 1
+uf: AM
+nome: Amazonas
+curto: Amazonas
+artigo: o
+regiao_id: estado_am
+marca: PREVISÃO AMAZONAS
+marca_falada: Previsão Amazonas
+handle: previsaoam
+slogan: O tempo no Amazonas, de Tabatinga a Parintins.
+repo: pabloramoa-dev/previsao-am
+fuso_utc: -4
+timezone: America/Manaus
+recorte:
+  lat_min: -10.0
+  lat_max: 2.4
+  lon_min: -74.0
+  lon_max: -56.0
+litoral: false
+cenario: amazonas
+ticker: AMAZONAS
+titulos:
+  antes_de_sair: AMAZONAS ANTES DE SAIR
+  amanha_no_estado: AMANHÃ NO AMAZONAS
+apresentadores:
+  bira:
+    cargo: TEMPO NO AMAZONAS
+  bia:
+    cargo: O TEMPO DE AMANHÃ · AM
+hashtags:
+  padrao: ''
+  antes_de_sair: ''
+  chove_onde: ''
+  fim_de_semana: ''
+  vai_dar_praia: ''
+  vai_ao_jogo: ''
+  amanha_no_estado: ''
+legenda:
+  abrangencia: no Amazonas
+  unidade: cidade
+  nota_fuso: 🕐 Horários de Manaus. Em cidades do extremo oeste, como Tabatinga e Eirunepé,
+    é 1 hora a menos.
+formatos_desligados:
+- vai_ao_jogo
+regioes:
+- rotulo: Grande Manaus
+  ids:
+  - manaus
+  - autazes
+  - careiro
+  - careiro_da_varzea
+  - iranduba
+  - manacapuru
+  - manaquiri
+  - novo_airao
+  - rio_preto_da_eva
+  - presidente_figueiredo
+  zonas:
+  - z_grande_manaus
+- rotulo: Região de Coari
+  ids:
+  - coari
+  - codajas
+  - anori
+  - anama
+  - beruri
+  - caapiranga
+  zonas:
+  - z_regiao_de_coari
+- rotulo: Médio Solimões
+  ids:
+  - tefe
+  - alvaraes
+  - japura
+  - jurua
+  - maraa
+  - uarini
+  zonas:
+  - z_medio_solimoes
+- rotulo: Alto Solimões
+  ids:
+  - tabatinga
+  - amatura
+  - atalaia_do_norte
+  - benjamin_constant
+  - fonte_boa
+  - jutai
+  - santo_antonio_do_ica
+  - sao_paulo_de_olivenca
+  - tonantins
+  zonas:
+  - z_alto_solimoes
+- rotulo: Alto Rio Negro
+  ids:
+  - sao_gabriel_da_cachoeira
+  - santa_isabel_do_rio_negro
+  - barcelos
+  zonas:
+  - z_alto_rio_negro
+- rotulo: Vale do Juruá
+  ids:
+  - eirunepe
+  - carauari
+  - envira
+  - guajara
+  - ipixuna
+  - itamarati
+  zonas:
+  - z_vale_do_jurua
+- rotulo: Vale do Purus
+  ids:
+  - labrea
+  - boca_do_acre
+  - canutama
+  - pauini
+  - tapaua
+  zonas:
+  - z_vale_do_purus
+- rotulo: Vale do Madeira
+  ids:
+  - humaita
+  - apui
+  - borba
+  - manicore
+  - novo_aripuana
+  zonas:
+  - z_vale_do_madeira
+- rotulo: Médio Amazonas
+  ids:
+  - itacoatiara
+  - itapiranga
+  - maues
+  - nova_olinda_do_norte
+  - silves
+  - urucurituba
+  zonas:
+  - z_medio_amazonas
+- rotulo: Baixo Amazonas
+  ids:
+  - parintins
+  - barreirinha
+  - boa_vista_do_ramos
+  - nhamunda
+  - sao_sebastiao_do_uatuma
+  - urucara
+  zonas:
+  - z_baixo_amazonas
+falado: {}
+preposicoes:
+  na:
+  - Grande Manaus
+  - Região de Coari
+  'no':
+  - Médio Solimões
+  - Alto Solimões
+  - Alto Rio Negro
+  - Vale do Juruá
+  - Vale do Purus
+  - Vale do Madeira
+  - Médio Amazonas
+  - Baixo Amazonas
+  - Careiro
+  nas: []
+  nos: []
+destaques_semana: []
+rotacao_territorial: true
+territorios:
+- nome: Grande Manaus
+  sub_regioes_oficiais:
+  - Médio Amazonas
+  - Rio Negro-Solimões
+  ids:
+  - manaus
+  - autazes
+  - careiro
+  - careiro_da_varzea
+  - iranduba
+  - manacapuru
+  - manaquiri
+  - novo_airao
+  - rio_preto_da_eva
+  - presidente_figueiredo
+  atencao_editorial: Temporal que enche igarapé; cheia do Rio Negro com pico perto
+    de junho; calor de agosto a outubro.
+- nome: Região de Coari
+  sub_regioes_oficiais:
+  - Rio Negro-Solimões
+  ids:
+  - coari
+  - codajas
+  - anori
+  - anama
+  - beruri
+  - caapiranga
+  atencao_editorial: 'Várzea do Solimões: cheia até o meio do ano; viagem de barco.'
+- nome: Médio Solimões
+  sub_regioes_oficiais:
+  - Triângulo Jutaí-Solimões-Juruá
+  ids:
+  - tefe
+  - alvaraes
+  - japura
+  - jurua
+  - maraa
+  - uarini
+  atencao_editorial: Cheia até o meio do ano; vazante e praia de rio no segundo semestre.
+- nome: Alto Solimões
+  sub_regioes_oficiais:
+  - Alto Solimões
+  ids:
+  - tabatinga
+  - amatura
+  - atalaia_do_norte
+  - benjamin_constant
+  - fonte_boa
+  - jutai
+  - santo_antonio_do_ica
+  - sao_paulo_de_olivenca
+  - tonantins
+  atencao_editorial: Parte das cidades tem 1 h a menos que Manaus; enchente no primeiro
+    semestre.
+- nome: Alto Rio Negro
+  sub_regioes_oficiais:
+  - Alto Rio Negro
+  ids:
+  - sao_gabriel_da_cachoeira
+  - santa_isabel_do_rio_negro
+  - barcelos
+  atencao_editorial: Uma das áreas mais chuvosas do país, sem mês seco definido.
+- nome: Vale do Juruá
+  sub_regioes_oficiais:
+  - Juruá
+  ids:
+  - eirunepe
+  - carauari
+  - envira
+  - guajara
+  - ipixuna
+  - itamarati
+  atencao_editorial: Enchente no começo do ano; friagem de maio a agosto; maioria
+    com 1 h a menos que Manaus.
+- nome: Vale do Purus
+  sub_regioes_oficiais:
+  - Purus
+  ids:
+  - labrea
+  - boca_do_acre
+  - canutama
+  - pauini
+  - tapaua
+  atencao_editorial: Enchente no começo do ano; friagem de maio a agosto; fogo na
+    estiagem.
+- nome: Vale do Madeira
+  sub_regioes_oficiais:
+  - Madeira
+  ids:
+  - humaita
+  - apui
+  - borba
+  - manicore
+  - novo_aripuana
+  atencao_editorial: Enchente com pico perto de abril; friagem; queimadas de julho
+    a setembro.
+- nome: Médio Amazonas
+  sub_regioes_oficiais:
+  - Médio Amazonas
+  ids:
+  - itacoatiara
+  - itapiranga
+  - maues
+  - nova_olinda_do_norte
+  - silves
+  - urucurituba
+  atencao_editorial: Banzeiro no rio com vento; cheia até o meio do ano.
+- nome: Baixo Amazonas
+  sub_regioes_oficiais:
+  - Baixo Amazonas
+  ids:
+  - parintins
+  - barreirinha
+  - boa_vista_do_ramos
+  - nhamunda
+  - sao_sebastiao_do_uatuma
+  - urucara
+  atencao_editorial: Várzea cheia de abril a julho; banzeiro com vento.
+regioes_editoriais:
+- nome: Grande Manaus
+  territorios:
+  - Grande Manaus
+- nome: Região de Coari
+  territorios:
+  - Região de Coari
+- nome: Médio Solimões
+  territorios:
+  - Médio Solimões
+- nome: Alto Solimões
+  territorios:
+  - Alto Solimões
+- nome: Alto Rio Negro
+  territorios:
+  - Alto Rio Negro
+- nome: Vale do Juruá
+  territorios:
+  - Vale do Juruá
+- nome: Vale do Purus
+  territorios:
+  - Vale do Purus
+- nome: Vale do Madeira
+  territorios:
+  - Vale do Madeira
+- nome: Médio Amazonas
+  territorios:
+  - Médio Amazonas
+- nome: Baixo Amazonas
+  territorios:
+  - Baixo Amazonas
+# true: os dois grupos trocam de turno a cada dia. Quem só vê o vídeo da manhã
+# (ou só o da noite) conhece as 10 regiões em dois dias, e cada dia tem todas.
+quadro_alternado: true
+quadro_por_turno:
+  manha:
+  - Grande Manaus
+  - Região de Coari
+  - Alto Solimões
+  - Alto Rio Negro
+  - Vale do Madeira
+  - Médio Amazonas
+  - Baixo Amazonas
+  noite:
+  - Grande Manaus
+  - Médio Solimões
+  - Alto Solimões
+  - Vale do Juruá
+  - Vale do Purus
+  - Vale do Madeira
+  - Médio Amazonas
+rodizio_persistente: true
+destaques:
+  manaus: 2
+  manacapuru: 4
+  iranduba: 5
+  presidente_figueiredo: 5
+  coari: 3
+  tefe: 3
+  tabatinga: 3
+  sao_gabriel_da_cachoeira: 3
+  eirunepe: 4
+  labrea: 4
+  boca_do_acre: 4
+  humaita: 3
+  manicore: 4
+  itacoatiara: 3
+  maues: 4
+  parintins: 3
+duracao_max_s: 120
