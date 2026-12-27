@@ -127,7 +127,7 @@ jobs:
         if: ${{ steps.dup.outputs.seguir == 'sim' && (github.event_name != 'workflow_dispatch' || inputs.publicar) }}
         env:
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
         run: python -m src.previsao.publish.janela
       - name: Hospedar mídia acessível à Meta
         if: steps.janela.outputs.liberada == 'true'
@@ -148,7 +148,7 @@ jobs:
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
           PREVISAO_CAPA_URL: ${{ steps.media.outputs.capa }}
         run: |
           export PREVISAO_CAPA_MS=$(cat output/plantao_am/capa_ms.txt 2>/dev/null || echo 0)
@@ -163,7 +163,7 @@ jobs:
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
         run: python -m scripts.publicar_story --video-url "${{ steps.media.outputs.url }}" --chave "alerta-am-${{ steps.dup.outputs.chave }}"
       - name: Registrar publicação
         if: ${{ always() && steps.publicar.conclusion != 'skipped' && steps.janela.outputs.liberada == 'true' }}

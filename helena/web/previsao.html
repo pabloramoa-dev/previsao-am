@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:BC;font-weight:700;src:url(BarlowCondensed-Bold.woff2)}
+@font-face{font-family:BC;font-weight:800;src:url(BarlowCondensed-ExtraBold.woff2)}
+@font-face{font-family:PP;font-weight:400;src:url(Poppins-Regular.ttf)}
+@font-face{font-family:PP;font-weight:700;src:url(Poppins-Bold.ttf)}
+@font-face{font-family:PP;font-weight:800;src:url(Poppins-ExtraBold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#07302f;font-family:PP;color:#fff;position:relative}
+#map,#hel{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vin{position:absolute;inset:0;background:linear-gradient(#052624f2 0,#05262400 330px,#05262400 900px,#052624d9 1300px)}
+.abs{position:absolute}
+#bar{left:60px;top:150px;width:960px;height:76px;display:flex;font:800 40px BC;letter-spacing:.5px}
+#bar b{background:#ffc93c;color:#0b2b2a;padding:0 24px;line-height:76px}#bar i{font-style:normal;background:#0b2b2aee;padding:0 24px;line-height:76px;flex:1}
+#gan{left:60px;top:262px;width:960px;font:800 118px/1.0 BC;text-shadow:0 6px 26px #021a19}
+#gan em{font-style:normal;color:#ffc93c}
+.pin{position:absolute;transform-origin:0 0;white-space:nowrap}
+.pin span{position:absolute;left:22px;top:-26px;font:700 34px/1 BC;background:#062a29e0;padding:8px 14px;border-radius:6px}
+.pin.l span{left:auto;right:22px}
+.pin u{position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:#ffc93c;border:5px solid #062a29}
+.pin.on span{background:#ffc93c;color:#0b2b2a;font-size:46px;top:-34px}
+#card{left:60px;top:670px;width:960px;height:300px;background:#f6f1e4;color:#0b2b2a;border-radius:18px;padding:22px 32px;box-shadow:0 18px 50px #0218188c}
+#card h2{font:800 66px/1 BC}#card .q{position:absolute;right:32px;top:26px;font:700 38px/1.1 BC;color:#0f5f8f;text-align:right}
+#bars{position:absolute;left:32px;right:32px;bottom:50px;height:122px;display:flex;align-items:flex-end;gap:5px;border-bottom:3px solid #0b2b2a55}
+#bars div{flex:1;background:#1d86c4;border-radius:4px 4px 0 0}
+.hx{position:absolute;bottom:12px;font:700 28px/1 BC;color:#3b5553}
+.chip{left:60px;width:330px;background:#062a29e8;border-left:10px solid #ffc93c;padding:14px 22px 16px;border-radius:0 14px 14px 0}
+.chip small{display:block;font:700 32px/1.1 BC;color:#bfe0d6}.chip strong{font:800 92px/.95 BC}
+.chip em{position:absolute;right:16px;bottom:22px;font:700 31px BC;color:#ffc93c}#c2{border-color:#4fb6ef}
+#tab{left:60px;top:250px;width:960px;background:#f6f1e4;color:#0b2b2a;border-radius:18px;padding:16px 28px 14px;box-shadow:0 18px 50px #0218188c}
+.r{display:grid;grid-template-columns:500px 120px 120px 1fr;white-space:nowrap;align-items:center;height:67px;border-top:2px solid #0b2b2a22;font:700 38px/1 BC}
+.r.h{height:50px;border:0;font-size:31px;color:#3b5553}.r.t{background:#ffc93c;margin:0 -28px;padding:0 28px}
+#leg{left:60px;top:1452px;width:960px;text-align:center;font:800 58px/1.15 PP;letter-spacing:-.5px}
+#leg span{display:inline-block;background:#062a29f2;padding:10px 28px;border-radius:14px}#leg i{font-style:normal}#leg i.a{color:#ffc93c}
+#fon{left:60px;top:1578px;width:960px;text-align:center;font:700 31px/1.2 BC;color:#d6ebe3}
+#cta{left:60px;top:862px;width:960px;background:#fff;color:#1c2b2a;border-radius:60px;height:120px;padding:0 44px;line-height:120px;font:400 44px/120px PP;box-shadow:0 18px 50px #0218188c}
+#cta b{position:absolute;right:44px;color:#0f6fb8}
+.r .a{color:#1668a8}.r .b{color:#c9480f}
+.pin.on span b{display:block;font:800 92px/.95 BC;color:#fff;background:#1668a8;margin:10px -14px -8px;padding:8px 18px 12px;border-radius:0 0 6px 6px;text-align:center}
+#card{top:700px!important;height:276px!important;padding:18px 28px!important}#card h2{font-size:58px!important}
+.g{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:16px;margin-top:12px}.g>div{border-radius:12px;height:160px;padding:12px 20px;color:#fff}
+.g small{display:block;font:700 32px/1.1 BC}.g strong{font:800 118px/.92 BC}.mi{background:#1d74b0}.ma{background:#d4541a}.cv{background:#0b2b2a}.cv strong{font-size:84px;line-height:1.15;color:#8fd3ff}.cv.n strong{font-size:50px;line-height:1.02;color:#ffc93c;display:block;margin-top:4px}
+.manha{background:#ffe0b2}.manha #vin{background:linear-gradient(#ffb06a 0,#ffb06a00 300px,#fff1d600 1000px,#fff1d6cc 1450px)}
+.manha #bar b{background:#ff8a3d;color:#17223a}.manha #bar i{background:#17324aee}
+.manha #gan{color:#17324a;text-shadow:0 0 22px #ffe6c4,0 0 10px #ffe6c4}.manha #gan em{color:#c93f12}
+.manha .pin span,.manha #leg span{background:#17324af2}.manha .pin.on span{background:#ffc93c}.manha .pin u{border-color:#17324a}
+.manha .cv{background:#17324a}.manha #card,.manha #tab,.manha #cta{box-shadow:0 18px 50px #7a4a2466}.manha #card,.manha #tab{background:#fffaf0}
+</style></head><body>
+<canvas id="map" width="1080" height="1920"></canvas><div id="vin"></div><div id="pins"></div>
+<div id="tab" class="abs"></div><div id="card" class="abs"></div>
+<svg id="hel" viewBox="0 0 1080 1920"></svg>
+<div id="bar" class="abs"><b>PREVISÃO AMAZONAS</b><i></i></div>
+<div id="gan" class="abs"></div>
+<div id="cta" class="abs"><span></span><b>Publicar</b></div>
+<div id="leg" class="abs"></div><div id="fon" class="abs"></div>
+<script src="mapa.js"></script><script src="edicao.js"></script><script src="previsao.js"></script></body></html>

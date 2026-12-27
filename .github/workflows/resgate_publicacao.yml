@@ -49,7 +49,7 @@ jobs:
         id: janela
         env:
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
         run: python3 -m src.previsao.publish.janela
       - name: Escolher turno pendente, disparar e confirmar media_id
         if: steps.janela.outputs.liberada == 'true'

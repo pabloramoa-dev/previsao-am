@@ -1,0 +1,56 @@
+"""Reel da Helena: rodízio sem cidade fixa, números e textos."""
+from datetime import date, datetime
+from pathlib import Path
+
+import yaml
+
+from helena import previsao as H
+from src.previsao import estado
+
+# Os testes gerais usam uma configuração de referência; aqui vale a do Amazonas.
+AM = yaml.safe_load((Path(__file__).resolve().parents[1] / "config/estado.yaml").read_text(encoding="utf-8"))["regioes"]
+NOMES = {i: i.title() for r in AM for i in r["ids"]}
+REG = {r["rotulo"]: r["ids"] for r in AM}
+
+
+def serie(mm=0.0):
+    return {str(h): [24 + (h % 12) * .5, mm if h == 14 else 0] for h in range(24)}
+
+
+def test_rodizio_passa_pelos_62_municipios(tmp_path, monkeypatch):
+    reg = {}
+    monkeypatch.setattr(H.rodizio, "ler", lambda: {"municipios": reg})
+    monkeypatch.setattr(H, "AGENDA", tmp_path / "nada.json")
+    vistos = set()
+    for d in range(1, 11):
+        dia = date(2027, 1, d)
+        fila = H.escolher(REG, NOMES, "noite", dia)
+        assert len(fila) == 10 and len({r for r, _ in fila}) == 10
+        for _, i in fila:
+            reg[i] = {"ultima": dia.isoformat()}
+            vistos.add(i)
+    assert len(vistos) == 62
+
+
+def test_frases_de_chuva():
+    c = dict(mn=24, mx=32)
+    assert H.frase("Tefé", {**c, "mm": 4}).endswith("Deve chover.")
+    assert H.frase("Tefé", {**c, "mm": .4}).endswith("Quase não chove.")
+    assert H.frase("Tefé", {**c, "mm": 0}).endswith("Não deve chover.")
+    assert H.mm_txt(.2) == "0,2 mm" and H.mm_txt(3.5) == "4 mm"
+
+
+def test_dia_incompleto_fica_fora():
+    h = serie()
+    h.pop("14")
+    assert H.resumir(h, "noite") is None
+
+
+def test_edicao_e_atencao_50mm(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "AGENDA", tmp_path / "nada.json")
+    agora = datetime(2026, 12, 27, 17, 0, tzinfo=estado.fuso())
+    s = {"2026-12-28": {i: serie(61.0 if i == "tefe" else 2.0) for i in NOMES}}
+    ed, falas, cid, fila, alvo, leg = H.edicao("noite", agora, NOMES, REG, s, "2026-12-27T19:00:00Z")
+    assert falas[0][0] == "atencao" and "Tefe" in falas[0][1] and "61" in falas[0][1]
+    assert falas[-1][1].endswith(H.CTA) and estado.arroba() in leg and H.CTA in leg
+    assert "desta segunda-feira" in falas[1][1] and len(cid) == 10

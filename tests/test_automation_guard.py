@@ -83,6 +83,11 @@ def test_os_dois_publicadores_amarram_a_pauta_escolhida():
     for caminho in (MANHA, MANUAL):
         texto = caminho.read_text(encoding='utf-8')
         assert 'scripts.escolher_pauta' in texto
-        assert '--format "${{ steps.pauta.outputs.formato }}"' in texto
-        assert '--pauta output/pauta.json' in texto
+        if caminho == MANHA:
+            # Helena (27/12/2026): vídeo, legenda e registro saem do mesmo comando;
+            # o que foi ao ar vai para a fila pelo bloco `retencao` do REEL.json.
+            assert 'helena.previsao --turno manha' in texto
+        else:
+            assert '--format "${{ steps.pauta.outputs.formato }}"' in texto
+            assert '--pauta output/pauta.json' in texto
         assert '--dedupe-key "${{ steps.pauta.outputs.dedupe_key }}"' in texto

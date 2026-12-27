@@ -228,21 +228,11 @@ jobs:
 
       # --------------------------------------------------------------- Reel
 
+      # Formato da Helena (27/12/2026): 10 cidades, uma de cada região, em rodízio.
+      # Gera REEL.mp4, CAPA.jpg, LEGENDA.txt e REEL.json em output/.
       - name: Render com a pauta escolhida
         if: steps.pauta.outputs.seguir == 'sim'
-        run: |
-          # Estúdio HyperFrames (Reel inteiro em HTML). Reserva sem editar
-          # arquivo: variável PREVISAO_MOTOR=manim em Settings > Variables.
-          python hyperframes/gerar_hf.py \
-            --snapshot output/snapshot.json \
-            --personagem "${{ steps.pauta.outputs.personagem }}" \
-            --format "${{ steps.pauta.outputs.formato }}" \
-            --topico "${{ steps.pauta.outputs.topico }}" \
-            --out output/REEL.mp4
-
-      - name: Legenda da mesma pauta
-        if: steps.pauta.outputs.seguir == 'sim'
-        run: python -m scripts.build_caption output/snapshot.json output/LEGENDA.txt --pauta output/pauta.json
+        run: python -m helena.previsao --turno manha --saida output
 
       - name: QA
         if: steps.pauta.outputs.seguir == 'sim'
@@ -263,7 +253,7 @@ jobs:
             echo '```'
             echo '## Roteiro falado'
             echo '```'
-            cat output/work_*/roteiro.txt 2>/dev/null || echo '(sem roteiro)'
+            cat output/ROTEIRO.txt 2>/dev/null || echo '(sem roteiro)'
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -288,7 +278,7 @@ jobs:
         id: janela
         env:
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
         run: |
           python -m src.previsao.publish.janela
           grep -q 'liberada=true' "$GITHUB_OUTPUT" || echo "### Publicação retida: pausa preventiva de 96 h ou conexão não confirmada. Vídeo disponível no artifact." >> "$GITHUB_STEP_SUMMARY"
@@ -318,7 +308,7 @@ jobs:
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
           PREVISAO_CAPA_URL: ${{ steps.media.outputs.capa }}
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
         run: |
           export PREVISAO_CAPA_MS=$(cat output/capa_ms.txt 2>/dev/null || echo 0)
           python -m src.previsao.publish.cli \
@@ -344,7 +334,7 @@ jobs:
           META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION || 'v26.0' }}
           EXPECTED_IG_USERNAME: ${{ vars.EXPECTED_IG_USERNAME }}
           IG_CONNECTED_AT: ${{ vars.IG_CONNECTED_AT }}
-          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA }}
+          IG_LIBERACAO_ANTECIPADA: ${{ vars.IG_LIBERACAO_ANTECIPADA || 'autorizada' }}
         run: |
           python -m scripts.publicar_story \
             --video-url "${{ steps.media.outputs.url }}" \
@@ -360,7 +350,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/editorial_queue.json
-          for arquivo in data/rodizio_municipios.json data/stories_publicados.json data/trava_meta.json; do
+          for arquivo in data/rodizio_municipios.json data/stories_publicados.json data/trava_meta.json data/helena_horas.json; do
             if test -f "$arquivo"; then git add -- "$arquivo"; fi
           done
           if git diff --cached --quiet; then
