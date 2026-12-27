@@ -131,6 +131,17 @@ def lista(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " e " + xs[-1]
 
 
+def enxugar(falas, atencao_curta=None):
+    """Versões cada vez mais curtas do roteiro; mínima, máxima, chuva e aviso ficam."""
+    a = [(k, re.sub(r"^Veja a previsão", "Previsão", x) if k == "gancho" else re.sub(r"^Este é o resumo", "Resumo", x) if k == "quadro"
+          else x.replace(" graus.", ".") if re.match(r"c\d+$", k) else x) for k, x in falas]
+    b = [(k, re.sub(r"mínima de (-?\d+), máxima de (-?\d+)\.", r"\1 a \2 graus.", x)) for k, x in a]
+    yield a
+    yield b
+    if atencao_curta and b[0][0] == "atencao":
+        yield [("atencao", atencao_curta)] + b[1:]
+
+
 def aviso_de_amanha(snapshot, curto=False):
     """Aviso do INMET para amanhã (alerta_amanha.py): (fala, título na tela, só_amarelo) ou None."""
     import alerta_completo as ac
@@ -228,12 +239,11 @@ def main():
             if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
                 break
         else:
-            # Com alerta e ainda longo: cidades em frase curta; por último, a abertura sem a validade falada.
-            curtas = [(k, re.sub(r"mínima de (-?\d+), máxima de", r"\1 a", x)) for k, x in falas]
-            for tentativa in (curtas, [("atencao", (aviso_de_amanha(snapshot, curto=True) or [""])[0])] + curtas[1:]):
-                if not aviso or aviso[2]:
-                    break
-                falas = tentativa
+            # Ainda longo (aviso na abertura): enxuga o texto por etapas até caber nos Stories.
+            curto = None
+            if aviso and not aviso[2]:
+                curto = (aviso_de_amanha(snapshot, curto=True) or [""])[0]
+            for falas in enxugar(falas, curto):
                 seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
                 if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
                     break

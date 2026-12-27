@@ -57,3 +57,12 @@ def test_edicao_e_atencao_50mm(tmp_path, monkeypatch):
     s = {"2026-12-28": {i: serie(2.0) for i in NOMES}}
     falas = H.edicao("noite", agora, NOMES, REG, s, "2026-12-27T19:00:00Z")[1]
     assert falas[0][0] == "gancho" and "desta segunda-feira" in falas[0][1]
+
+
+def test_enxugar_mantem_numeros_e_aviso():
+    falas = [("gancho", "Veja a previsão desta segunda-feira em dez cidades do Amazonas. O INMET prevê aviso amarelo."),
+             ("c0", H.frase("Tefé", dict(mn=24, mx=32, mm=4))), ("quadro", "Este é o resumo das dez cidades."), ("cta", H.CTA)]
+    v = list(H.enxugar(falas, "curta"))
+    assert v[0][1][1] == "Tefé: mínima de 24, máxima de 32. Deve chover."
+    assert v[1][1][1] == "Tefé: 24 a 32 graus. Deve chover."
+    assert all("aviso amarelo" in x[0][1] and x[-1][1] == H.CTA for x in v) and len(v) == 2
