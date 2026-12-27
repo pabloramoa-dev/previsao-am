@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -130,7 +131,29 @@ def lista(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " e " + xs[-1]
 
 
-def edicao(turno, agora, nomes, regioes, series, atualizado):
+def aviso_de_amanha(snapshot, curto=False):
+    """Aviso do INMET para amanhã (alerta_amanha.py): (fala, título na tela, só_amarelo) ou None."""
+    import alerta_completo as ac
+    graves, _ = ac._dados_noite(snapshot)
+    batidas = ac.batidas_noite(snapshot)
+    if not batidas:
+        return None
+    if not graves:
+        return batidas[0]["fala"], "", True
+    x, painel = graves[0], batidas[0]["dados"]
+    fala = batidas[0]["fala"]
+    if not curto:
+        agora = datetime.fromisoformat(snapshot["alerta_amanha"]["consultado_em"]).astimezone(estado.fuso())
+        fala += " " + ac.validade_falada(x["ini"], x["fim"], agora)
+    linhas = [("VALE", painel["validade_painel"])] + list(painel["extras_painel"]) + [("CIDADES", painel["detalhe"])]
+    titulo = (f"<em>ALERTA {x['cor'].upper() if x['cor'] else 'OFICIAL'}</em><br>"
+              f"<span style='font-size:62px'>{painel['titulo'].upper()}</span>"
+              + "".join(f"<div style='font-size:46px;line-height:1.16;margin-top:8px'><em>{k}</em> {v}</div>" for k, v in linhas)
+              + "<div style='font-size:36px;margin-top:8px'>Fonte: INMET</div>")
+    return fala, titulo, False
+
+
+def edicao(turno, agora, nomes, regioes, series, atualizado, aviso=None):
     alvo = agora.date() + timedelta(days=0 if turno == "manha" else 1)
     dados = {i: r for i, h in series[alvo.isoformat()].items() if i in nomes and (r := resumir(h, turno))}
     fila = escolher(regioes, dados, turno, alvo)
@@ -142,12 +165,17 @@ def edicao(turno, agora, nomes, regioes, series, atualizado):
     quando = "hoje" if turno == "manha" else "amanhã"
     falas = []
     titulo_at = ""
-    if fortes:
+    if aviso and not aviso[2]:            # laranja ou vermelho do INMET abre o vídeo da noite
+        falas.append(("atencao", aviso[0]))
+        titulo_at = aviso[1]
+    elif fortes:
         ns = [x[1] for x in fortes]
         falas.append(("atencao", f"Se você mora em {lista(ns)}, preste atenção! A previsão para {quando} é de até {arred(fortes[0][0])} milímetros de chuva."))
         titulo_at = f"<em>ATENÇÃO</em><br><span style='font-size:{78 if len(ns) > 1 else 100}px'>{'<br>'.join(x.upper() for x in ns)}</span><br>ATÉ {arred(fortes[0][0])} MM"
     else:   # com chuva forte, a atenção já é a abertura
         falas.append(("gancho", f"Veja a previsão {deste(alvo)} em {qtd} cidades do Amazonas."))
+    if aviso and aviso[2]:                # só amarelo: menção breve na abertura
+        falas[0] = (falas[0][0], falas[0][1] + " " + aviso[0])
     falas += [(k, frase(nome, cid[nome])) for k, nome in foco.items()]
     falas.append(("quadro", f"Este é o resumo das {qtd} cidades."))
     falas.append(("cta", ("Às seis da tarde, tem a previsão de amanhã. " if turno == "manha" else "") + CTA))
@@ -179,7 +207,16 @@ def main():
     regioes = {r["rotulo"]: r["ids"] for r in estado.carregar()["regioes"]}
     dias = [(agora.date() + timedelta(days=k)).isoformat() for k in (0, 1)]
     series, atualizado = coletar(locais, dias)
-    ed, falas, cid, fila, alvo, legenda = edicao(a.turno, agora, nomes, regioes, series, atualizado)
+    snapshot, aviso = {}, None
+    if a.turno == "noite":
+        try:
+            snapshot = json.loads((RAIZ / "output/snapshot.json").read_text(encoding="utf-8"))
+            aviso = aviso_de_amanha(snapshot)
+        except Exception as erro:         # sem o aviso, o Reel sai como sempre
+            print(f"[alerta_amanha] bloco não aplicado ({erro!r}); roteiro normal")
+    ed, falas, cid, fila, alvo, legenda = edicao(a.turno, agora, nomes, regioes, series, atualizado, aviso)
+    from alerta_completo import legenda_noite, sem_emoji
+    legenda = legenda_noite(legenda, snapshot) if a.turno == "noite" else sem_emoji(legenda)
     saida = Path(a.saida)
     saida.mkdir(parents=True, exist_ok=True)
     HORAS.write_text(json.dumps(series, separators=(",", ":"), sort_keys=True), encoding="utf-8")
@@ -190,6 +227,16 @@ def main():
             seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
             if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
                 break
+        else:
+            # Com alerta e ainda longo: cidades em frase curta; por último, a abertura sem a validade falada.
+            curtas = [(k, re.sub(r"mínima de (-?\d+), máxima de", r"\1 a", x)) for k, x in falas]
+            for tentativa in (curtas, [("atencao", (aviso_de_amanha(snapshot, curto=True) or [""])[0])] + curtas[1:]):
+                if not aviso or aviso[2]:
+                    break
+                falas = tentativa
+                seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
+                if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
+                    break
         tl = estudio.linha_do_tempo(seg, tmp / "voz.wav", 1.0)
         tl["cid"] = cid
         pagina = estudio.montar_pagina(tmp, "previsao", tl, ed)

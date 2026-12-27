@@ -27,7 +27,7 @@ def roteiro(rel, agora=None):
     from padrao_alertas import montar as padrao, cartazes
     beats, legenda, lista = padrao(oficiais, "Amazonas", "@previsaoam", agora, TZ)
     # O estado tem dois fusos: a validade falada é a de Manaus.
-    legenda += "\n\n🕐 Horários de Manaus. Em cidades do extremo oeste, como Tabatinga e Eirunepé, é 1 hora a menos."
+    legenda += "\n\nHorários de Manaus. Em cidades do extremo oeste, como Tabatinga e Eirunepé, é 1 hora a menos."
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "LISTA_COMPLETA.txt").write_text(lista, encoding="utf-8")
     fim = min(a["fim"] for a in oficiais)
