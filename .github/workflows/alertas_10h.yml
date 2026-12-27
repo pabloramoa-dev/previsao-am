@@ -9,6 +9,7 @@ name: Resumo diário de alertas — 14h de Manaus
 on:
   schedule:
     - cron: '0 18 * * *' # 14h de Manaus (reserva)
+    - cron: '10 15 * * *' # reserva adiantada (o schedule do GitHub atrasa); aviso já publicado não repete
   # Gatilho principal: cron-job.org às 14h, POST /dispatches {"event_type":"alertas"}.
   repository_dispatch:
     types: [alertas]

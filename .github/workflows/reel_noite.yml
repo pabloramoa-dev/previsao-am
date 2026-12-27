@@ -39,6 +39,13 @@ on:
     - cron: "0 22 * * *"    # disparo principal às 18h de Manaus
     - cron: "25 22 * * *"   # gerado: reserva 1 (ALVO+25 em UTC)
     - cron: "25 23 * * *"   # gerado: reserva 2 (ALVO+85 em UTC)
+    # O schedule do GitHub chega a atrasar 4 h: disparos adiantados, que a `trava`
+    # encerra em segundos quando caem fora da janela ou o Reel já saiu.
+    - cron: "7 17 * * *"
+    - cron: "7 18 * * *"
+    - cron: "7 19 * * *"
+    - cron: "7 20 * * *"
+    - cron: "7 21 * * *"
   # GATILHO PRINCIPAL: cron-job.org, 25 minutos antes do ALVO no fuso do canal,
   # chama POST /repos/:owner/:repo/dispatches {"event_type":"reel_noite"} com
   # um token fine-grained só deste repo (Contents: write). Ver docs/HORARIOS.md.

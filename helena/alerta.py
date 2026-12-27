@@ -17,8 +17,6 @@ import unicodedata
 from datetime import datetime
 from pathlib import Path
 
-import numpy as np
-import soundfile as sf
 import yaml
 
 import politica_alertas as pol
@@ -156,6 +154,8 @@ def montar(rel, agora, cadastro, destaques, legenda=""):
 
 def temporal_sonoro(tl, ed, destino):
     """Chuva, vento, trovão e granizo sintetizados: só os sons do que o aviso cita."""
+    import numpy as np
+    import soundfile as sf
     sr, d = 48000, tl["D"]
     n, ids = int(d * sr), {r["id"] for r in ed["riscos"]}
     r, t, s = np.random.default_rng(7), np.arange(int(d * sr)) / sr, {k: v[0] - .12 for k, v in tl["seg"].items()}

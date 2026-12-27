@@ -44,8 +44,12 @@ def test_reel_diario_tem_mais_de_uma_tentativa_de_cron():
     wf = carregar(MANHA)
     horas = _horas_locais_da_reserva(wf)
     alvo, prazo = (int(wf['env'][k].split(':')[0]) for k in ('ALVO', 'PRAZO'))
-    assert len(horas) >= 2
-    assert all(alvo <= h < prazo for h in horas), horas
+    # 27/12/2026: o schedule chegou a atrasar 4 h. Além das reservas pós-alvo há
+    # disparos adiantados; no horário, a `trava` os encerra em segundos (janela),
+    # então nenhum runner fica parado.
+    assert sum(alvo <= h < prazo for h in horas) >= 2, horas
+    assert all(h < prazo for h in horas), horas
+    assert 'fora_da_janela' in MANHA.read_text(encoding='utf-8')
 
 
 def test_reel_diario_trava_segunda_publicacao_no_mesmo_dia():
