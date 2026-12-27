@@ -1,6 +1,12 @@
 {
- "atualizado_em": "2026-12-27T07:16:50-04:00",
+ "atualizado_em": "2026-12-27T18:02:23-04:00",
  "municipios": {
+  "anori": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "barcelos": {
    "origem": "reel",
    "turno": "manha",
@@ -37,6 +43,30 @@
    "ultima": "2026-12-27",
    "vezes": 1
   },
+  "envira": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "humaita": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "japura": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "manacapuru": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "manaus": {
    "origem": "reel",
    "turno": "manha",
@@ -59,6 +89,36 @@
    "origem": "reel",
    "turno": "manha",
    "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "santa_isabel_do_rio_negro": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "sao_sebastiao_do_uatuma": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "tapaua": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "tonantins": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "urucurituba": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-28",
    "vezes": 1
   }
  },
