@@ -1,6 +1,6 @@
 name: Reel da manhã
 
-# Publicação diária (06:00 do fuso do canal): Bira do Tempo com a previsão DE HOJE.
+# Publicação diária (06:00 do fuso do canal): Helena com a previsão DE HOJE.
 # O Reel da noite (18h, Bia com a previsão de amanhã) é o `reel_noite.yml`.
 # Cada turno tem a sua trava e só conta as publicações do próprio turno.
 #

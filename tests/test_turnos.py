@@ -225,7 +225,9 @@ def test_workflow_prepara_antes_e_publica_na_hora(caminho, alvo):
     assert wf['jobs']['reel']['timeout-minutes'] <= 90
     assert wf['jobs']['reel']['env']['PREVISAO_HORA_ALVO'] == str(int(alvo[:2]))
     texto = caminho.read_text(encoding='utf-8')
-    assert '--topico "${{ steps.pauta.outputs.topico }}"' in texto
+    # Helena (27/12/2026): cada fluxo gera o seu turno, e não o do outro.
+    turno, outro = ('manha', 'noite') if caminho == MANHA else ('noite', 'manha')
+    assert f'helena.previsao --turno {turno}' in texto and f'--turno {outro} --saida' not in texto
     assert "os.environ['PRAZO']" in texto
     for passo in wf['jobs']['trava']['steps'] + wf['jobs']['reel']['steps']:
         if passo.get('uses', '').startswith('actions/checkout'):
