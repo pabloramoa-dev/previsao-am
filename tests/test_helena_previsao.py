@@ -53,4 +53,7 @@ def test_edicao_e_atencao_50mm(tmp_path, monkeypatch):
     ed, falas, cid, fila, alvo, leg = H.edicao("noite", agora, NOMES, REG, s, "2026-12-27T19:00:00Z")
     assert falas[0][0] == "atencao" and "Tefe" in falas[0][1] and "61" in falas[0][1]
     assert falas[-1][1].endswith(H.CTA) and estado.arroba() in leg and H.CTA in leg
-    assert "desta segunda-feira" in falas[1][1] and len(cid) == 10
+    assert falas[1][0] == "c0" and len(cid) == 10
+    s = {"2026-12-28": {i: serie(2.0) for i in NOMES}}
+    falas = H.edicao("noite", agora, NOMES, REG, s, "2026-12-27T19:00:00Z")[1]
+    assert falas[0][0] == "gancho" and "desta segunda-feira" in falas[0][1]

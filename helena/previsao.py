@@ -33,6 +33,7 @@ CTA = "Digite o nome da sua cidade aqui embaixo que eu te envio a previsão atua
 ORDEM = ["Grande Manaus", "Médio Amazonas", "Baixo Amazonas", "Vale do Madeira", "Vale do Purus", "Região de Coari",
          "Médio Solimões", "Alto Rio Negro", "Alto Solimões", "Vale do Juruá"]
 CHUVA_ATENCAO = 50.0
+DURACAO_MAX = 58.5
 
 
 def arred(v: float) -> int:
@@ -145,10 +146,11 @@ def edicao(turno, agora, nomes, regioes, series, atualizado):
         ns = [x[1] for x in fortes]
         falas.append(("atencao", f"Se você mora em {lista(ns)}, preste atenção! A previsão para {quando} é de até {arred(fortes[0][0])} milímetros de chuva."))
         titulo_at = f"<em>ATENÇÃO</em><br><span style='font-size:{78 if len(ns) > 1 else 100}px'>{'<br>'.join(x.upper() for x in ns)}</span><br>ATÉ {arred(fortes[0][0])} MM"
-    falas.append(("gancho", f"Veja a previsão {deste(alvo)} em {qtd} cidades do Amazonas."))
+    else:   # com chuva forte, a atenção já é a abertura
+        falas.append(("gancho", f"Veja a previsão {deste(alvo)} em {qtd} cidades do Amazonas."))
     falas += [(k, frase(nome, cid[nome])) for k, nome in foco.items()]
     falas.append(("quadro", f"Este é o resumo das {qtd} cidades."))
-    falas.append(("cta", ("Às seis da tarde, tem a previsão de amanhã. " if turno == "manha" else "No próximo vídeo, outras cidades. ") + CTA))
+    falas.append(("cta", ("Às seis da tarde, tem a previsão de amanhã. " if turno == "manha" else "") + CTA))
     at = datetime.fromisoformat(atualizado.replace("Z", "+00:00")).astimezone(estado.fuso())
     curto = DIAS[alvo.weekday()].split("-")[0].upper()
     exemplo = next((nomes[i] for i in ("maues", "tefe", "coari", "parintins") if nomes.get(i) and nomes[i] not in cid), "Tefé")
@@ -183,8 +185,12 @@ def main():
     HORAS.write_text(json.dumps(series, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        seg = estudio.narrar(falas, tmp / "voz.wav", 1.1)
-        tl = estudio.linha_do_tempo(seg, tmp / "voz.wav")
+        # Stories aceitam até 60 s: acelera um pouco a fala só quando passar disso.
+        for ritmo, pausa in ((1.1, .24), (1.12, .16), (1.16, .13), (1.2, .1)):
+            seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
+            if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
+                break
+        tl = estudio.linha_do_tempo(seg, tmp / "voz.wav", 1.0)
         tl["cid"] = cid
         pagina = estudio.montar_pagina(tmp, "previsao", tl, ed)
         estudio.gravar(pagina, tl, tmp / "mudo.mp4")
