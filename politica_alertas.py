@@ -175,13 +175,18 @@ def _hora_com_artigo(h, crase):
     return ("às" if crase else "as"), _HORAS[h]
 
 
+def _minutos(d):
+    """' e trinta minutos'; o aviso pode começar ou terminar fora da hora cheia."""
+    return "" if not d.minute else " e trinta minutos" if d.minute == 30 else f" e {d.minute} minuto{'s' if d.minute > 1 else ''}"
+
+
 def janela_falada(ini, fim, agora):
     """'Começa hoje às catorze horas e vai até as dez horas de amanhã.'"""
     tz = agora.tzinfo
     if ini and ini > agora:
         i = ini.astimezone(tz) if tz else ini
         art, h = _hora_com_artigo(i.hour, True)
-        txt = f"Começa {_dia(i, agora)} {art} {h}"
+        txt = f"Começa {_dia(i, agora)} {art} {h}{_minutos(i)}"
     else:
         txt = "Já está valendo"
     if fim:
@@ -190,14 +195,14 @@ def janela_falada(ini, fim, agora):
             txt += " e vai até o fim do dia" + ("" if _dia(f, agora) == "hoje" else f" de {_dia(f, agora)}")
         else:
             art, h = _hora_com_artigo(f.hour, False)
-            txt += f" e vai até {art} {h}" + ("" if _dia(f, agora) == "hoje" else f" de {_dia(f, agora)}")
+            txt += f" e vai até {art} {h}{_minutos(f)}" + ("" if _dia(f, agora) == "hoje" else f" de {_dia(f, agora)}")
     return txt + "."
 
 
 def janela_escrita(ini, fim, agora):
     def f(d):
         d = d.astimezone(agora.tzinfo) if agora.tzinfo else d
-        return f"{_DIAS[d.weekday()][:3]} {d:%d/%m} {d.hour}h"
+        return f"{_DIAS[d.weekday()][:3]} {d:%d/%m} {d.hour}h" + (f"{d.minute:02d}" if d.minute else "")
     return ("Vigente" if not ini or ini <= agora else "De " + f(ini)) + (" até " + f(fim) if fim else "")
 
 

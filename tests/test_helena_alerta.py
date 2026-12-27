@@ -43,3 +43,11 @@ def test_defesa_civil_sem_nivel_nao_inventa_cor():
     r["avisos_oficiais"][0].update(fonte="Defesa Civil (IDAP)", aviso_id="idap-1")
     ed, falas = A.montar(r, AG, CID, [])
     assert "laranja" not in falas[0][1].lower() and ed["titulo"].endswith("OFICIAL")
+
+
+def test_horario_quebrado_e_falado_com_os_minutos():
+    import politica_alertas as pol
+    fim = AG.replace(hour=19, minute=30)
+    assert pol.janela_falada(AG, fim, AG).endswith("até as dezenove horas e trinta minutos.")
+    assert pol.janela_escrita(AG, fim, AG).endswith("19h30")
+    assert pol.janela_falada(AG, AG.replace(hour=19), AG).endswith("até as dezenove horas.")
