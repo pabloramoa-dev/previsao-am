@@ -1,4 +1,66 @@
 {
- "versao": 1,
- "municipios": {}
+ "atualizado_em": "2026-12-27T07:16:50-04:00",
+ "municipios": {
+  "barcelos": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "barreirinha": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "benjamin_constant": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "boca_do_acre": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "carauari": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "codajas": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "manaus": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "manicore": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "maraa": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "maues": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-27",
+   "vezes": 1
+  }
+ },
+ "versao": 1
 }
