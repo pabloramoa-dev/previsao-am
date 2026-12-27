@@ -77,26 +77,23 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg espeak-ng
           pip install -r requirements/test.txt -r requirements/comunicado.txt
-      # Modelo principal: 3D com Bia e Bira e a capa própria dos alertas (motor único
-      # no previsao-modelo). Se falhar, o vídeo normal abaixo entra de reserva.
-      # Desligar sem editar: variável ALERTA_3D=nao.
-      - name: Alerta em 3D com capa de alerta
-        id: alerta3d
+      - name: Preparar HyperFrames
+        if: steps.consulta.outputs.publicar == 'true'
+        uses: ./.github/actions/setup-hyperframes
+      # Modelo principal (27/12/2026): Helena, com os riscos e efeitos citados no
+      # próprio aviso. Se falhar, o vídeo normal em dupla abaixo entra de reserva.
+      - name: Alerta da Helena
+        id: helena
         if: steps.consulta.outputs.publicar == 'true'
         continue-on-error: true
-        uses: pabloramoa-dev/previsao-modelo/.github/actions/alerta-3d@main
-        with:
-          roteiro: output/plantao_am/roteiro.yaml
-          video: output/plantao_am/REEL.mp4
-          capa: output/plantao_am/CAPA.jpg
-          cenario: cidade-rio
-          ligado: ${{ vars.ALERTA_3D || 'sim' }}
-          consulta: output/plantao_am/consulta.json
-      - name: Preparar HyperFrames
-        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
-        uses: ./.github/actions/setup-hyperframes
+        env:
+          QA_DUR_MAX: "120"
+        run: |
+          pip install -q kokoro-onnx soundfile
+          python -m helena.alerta --consulta output/plantao_am/consulta.json --saida output/plantao_am
+          python scripts/qa_video.py output/plantao_am/REEL.mp4
       - name: Vídeo normal (reserva)
-        if: steps.consulta.outputs.publicar == 'true' && steps.alerta3d.outputs.usado != '3d'
+        if: steps.consulta.outputs.publicar == 'true' && steps.helena.outcome != 'success'
         env:
           QA_DUR_MAX: "120"
         run: |
@@ -137,7 +134,7 @@ jobs:
           CLOUDINARY_URL: ${{ secrets.CLOUDINARY_URL }}
         run: |
           cp output/plantao_am/REEL.mp4 output/REEL.mp4   # hospedar_midia lê a pasta output/
-          cp output/plantao_am/CAPA.jpg output/CAPA.jpg
+          if test -f output/plantao_am/CAPA.jpg; then cp output/plantao_am/CAPA.jpg output/CAPA.jpg; fi
           python -m scripts.hospedar_midia
       - name: Publicar Reel
         id: publicar
