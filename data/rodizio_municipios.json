@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T06:00:50-04:00",
+ "atualizado_em": "2026-12-28T18:01:54-04:00",
  "municipios": {
   "anama": {
    "origem": "reel",
@@ -13,6 +13,12 @@
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "apui": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "autazes": {
    "origem": "reel",
    "turno": "manha",
@@ -21,9 +27,9 @@
   },
   "barcelos": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 2
   },
   "barreirinha": {
    "origem": "reel",
@@ -47,6 +53,12 @@
    "origem": "reel",
    "turno": "manha",
    "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "caapiranga": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
    "vezes": 1
   },
   "carauari": {
@@ -79,6 +91,12 @@
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "ipixuna": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "itapiranga": {
    "origem": "reel",
    "turno": "manha",
@@ -89,6 +107,12 @@
    "origem": "reel",
    "turno": "noite",
    "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "jutai": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
    "vezes": 1
   },
   "labrea": {
@@ -133,6 +157,24 @@
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "nova_olinda_do_norte": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
+  "pauini": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
+  "rio_preto_da_eva": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
    "turno": "noite",
@@ -163,6 +205,12 @@
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "tefe": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "tonantins": {
    "origem": "reel",
    "turno": "noite",
@@ -173,6 +221,12 @@
    "origem": "reel",
    "turno": "manha",
    "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "urucara": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-29",
    "vezes": 1
   },
   "urucurituba": {
