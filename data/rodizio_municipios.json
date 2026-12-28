@@ -1,9 +1,21 @@
 {
- "atualizado_em": "2026-12-27T18:02:23-04:00",
+ "atualizado_em": "2026-12-28T06:00:50-04:00",
  "municipios": {
+  "anama": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "anori": {
    "origem": "reel",
    "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "autazes": {
+   "origem": "reel",
+   "turno": "manha",
    "ultima": "2026-12-28",
    "vezes": 1
   },
@@ -31,6 +43,12 @@
    "ultima": "2026-12-27",
    "vezes": 1
   },
+  "borba": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "carauari": {
    "origem": "reel",
    "turno": "manha",
@@ -41,6 +59,12 @@
    "origem": "reel",
    "turno": "manha",
    "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "eirunepe": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-28",
    "vezes": 1
   },
   "envira": {
@@ -55,9 +79,21 @@
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "itapiranga": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "japura": {
    "origem": "reel",
    "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "labrea": {
+   "origem": "reel",
+   "turno": "manha",
    "ultima": "2026-12-28",
    "vezes": 1
   },
@@ -91,15 +127,33 @@
    "ultima": "2026-12-27",
    "vezes": 1
   },
+  "nhamunda": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
    "turno": "noite",
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "sao_gabriel_da_cachoeira": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
   "sao_sebastiao_do_uatuma": {
    "origem": "reel",
    "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "tabatinga": {
+   "origem": "reel",
+   "turno": "manha",
    "ultima": "2026-12-28",
    "vezes": 1
   },
@@ -112,6 +166,12 @@
   "tonantins": {
    "origem": "reel",
    "turno": "noite",
+   "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "uarini": {
+   "origem": "reel",
+   "turno": "manha",
    "ultima": "2026-12-28",
    "vezes": 1
   },
