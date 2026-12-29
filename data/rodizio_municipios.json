@@ -1,6 +1,12 @@
 {
- "atualizado_em": "2026-12-29T06:01:11-04:00",
+ "atualizado_em": "2026-12-29T18:01:19-04:00",
  "municipios": {
+  "alvaraes": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 1
+  },
   "amatura": {
    "origem": "reel",
    "turno": "manha",
@@ -49,11 +55,23 @@
    "ultima": "2026-12-27",
    "vezes": 1
   },
+  "beruri": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 1
+  },
+  "boa_vista_do_ramos": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 1
+  },
   "boca_do_acre": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "borba": {
    "origem": "reel",
@@ -103,6 +121,12 @@
    "ultima": "2026-12-28",
    "vezes": 1
   },
+  "guajara": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 1
+  },
   "humaita": {
    "origem": "reel",
    "turno": "noite",
@@ -113,6 +137,12 @@
    "origem": "reel",
    "turno": "noite",
    "ultima": "2026-12-29",
+   "vezes": 1
+  },
+  "iranduba": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
    "vezes": 1
   },
   "itacoatiara": {
@@ -171,9 +201,9 @@
   },
   "manicore": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "maraa": {
    "origem": "reel",
@@ -237,14 +267,26 @@
   },
   "sao_gabriel_da_cachoeira": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-28",
+   "turno": "noite",
+   "ultima": "2026-12-30",
+   "vezes": 2
+  },
+  "sao_paulo_de_olivenca": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
    "vezes": 1
   },
   "sao_sebastiao_do_uatuma": {
    "origem": "reel",
    "turno": "noite",
    "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "silves": {
+   "origem": "reel",
+   "turno": "noite",
+   "ultima": "2026-12-30",
    "vezes": 1
   },
   "tabatinga": {
