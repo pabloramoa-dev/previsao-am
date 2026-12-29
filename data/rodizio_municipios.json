@@ -1,6 +1,12 @@
 {
- "atualizado_em": "2026-12-28T18:01:54-04:00",
+ "atualizado_em": "2026-12-29T06:01:11-04:00",
  "municipios": {
+  "amatura": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "anama": {
    "origem": "reel",
    "turno": "manha",
@@ -61,10 +67,22 @@
    "ultima": "2026-12-29",
    "vezes": 1
   },
+  "canutama": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "carauari": {
    "origem": "reel",
    "turno": "manha",
    "ultima": "2026-12-27",
+   "vezes": 1
+  },
+  "coari": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
    "vezes": 1
   },
   "codajas": {
@@ -97,6 +115,18 @@
    "ultima": "2026-12-29",
    "vezes": 1
   },
+  "itacoatiara": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
+  "itamarati": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "itapiranga": {
    "origem": "reel",
    "turno": "manha",
@@ -107,6 +137,12 @@
    "origem": "reel",
    "turno": "noite",
    "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "jurua": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
    "vezes": 1
   },
   "jutai": {
@@ -163,6 +199,24 @@
    "ultima": "2026-12-29",
    "vezes": 1
   },
+  "novo_airao": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
+  "novo_aripuana": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
+  "parintins": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 1
+  },
   "pauini": {
    "origem": "reel",
    "turno": "noite",
@@ -177,9 +231,9 @@
   },
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2026-12-29",
+   "vezes": 2
   },
   "sao_gabriel_da_cachoeira": {
    "origem": "reel",
