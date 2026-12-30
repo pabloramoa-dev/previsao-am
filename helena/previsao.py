@@ -230,15 +230,21 @@ def main():
     legenda = legenda_noite(legenda, snapshot) if a.turno == "noite" else sem_emoji(legenda)
     saida = Path(a.saida)
     saida.mkdir(parents=True, exist_ok=True)
+    # O alerta que abriu as 18h aconteceu? Helena diz enquanto o resumo está na tela.
+    import previsto_confirmado as pc
+    confirmacao, sem_confirmacao = pc.tentar(a.turno), list(falas)
+    aviso_feito = [dict(fala=falas[0][1], dados={"fonte_painel": "INMET"} if aviso and not aviso[2] else {})]
+    if confirmacao:
+        falas = [(k, x + " " + confirmacao["fala"]) if k == "quadro" else (k, x) for k, x in falas]
     HORAS.write_text(json.dumps(series, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        # Stories aceitam até 60 s: acelera um pouco a fala só quando passar disso.
-        for ritmo, pausa in ((1.1, .24), (1.12, .16), (1.16, .13), (1.2, .1)):
-            seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
-            if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
-                break
-        else:
+        def caber(falas):
+            # Stories aceitam até 60 s: acelera um pouco a fala só quando passar disso.
+            for ritmo, pausa in ((1.1, .24), (1.12, .16), (1.16, .13), (1.2, .1)):
+                seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
+                if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
+                    return falas, seg
             # Ainda longo (aviso na abertura): enxuga o texto por etapas até caber nos Stories.
             curto = None
             if aviso and not aviso[2]:
@@ -247,6 +253,13 @@ def main():
                 seg = estudio.narrar(falas, tmp / "voz.wav", ritmo, {k: pausa for k, _ in falas})
                 if seg[-1]["fim"] + 1.0 <= DURACAO_MAX:
                     break
+            return falas, seg
+        falas, seg = caber(falas)
+        if confirmacao and seg[-1]["fim"] + 1.0 > DURACAO_MAX:      # não coube: sai sem a confirmação
+            print("[previsto] confirmação fora deste vídeo: passaria de 60 s")
+            (Path(pc.RAIZ) / pc.ARQUIVO).unlink(missing_ok=True)
+            confirmacao = None
+            falas, seg = caber(sem_confirmacao)
         tl = estudio.linha_do_tempo(seg, tmp / "voz.wav", 1.0)
         tl["cid"] = cid
         pagina = estudio.montar_pagina(tmp, "previsao", tl, ed)
@@ -257,11 +270,13 @@ def main():
         capa = seg[0]["ini"] + 2.6
         estudio.foto(pagina, capa, saida / "CAPA.jpg")
     (saida / "capa_ms.txt").write_text(str(int(capa * 1000)))
+    legenda = pc.na_legenda(legenda, confirmacao) if confirmacao else legenda
     (saida / "LEGENDA.txt").write_text(legenda, encoding="utf-8")
     (saida / "ROTEIRO.txt").write_text("\n".join(x[1] for x in falas), encoding="utf-8")
     (saida / "REEL.json").write_text(json.dumps(dict(motor="helena", turno=a.turno, demo=False, data_previsao=alvo.isoformat(), atualizado=atualizado,
         municipios_quadro=[i for _, i in fila], cidades=cid, duracao_s=tl["D"],
-        retencao=dict(versao="helena-1", gancho=falas[0][1], tema="dez_cidades_" + a.turno, cta=CTA, duracao_s=round(tl["D"], 1), capa_s=round(capa, 2))), ensure_ascii=False, indent=1), encoding="utf-8")
+        retencao=dict(dict(versao="helena-1", gancho=falas[0][1], tema="dez_cidades_" + a.turno, cta=CTA, duracao_s=round(tl["D"], 1), capa_s=round(capa, 2)),
+                      **pc.no_registro({}, aviso_feito, snapshot, confirmacao))), ensure_ascii=False, indent=1), encoding="utf-8")
     print(legenda)
 
 
