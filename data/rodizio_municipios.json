@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-29T18:01:19-04:00",
+ "atualizado_em": "2026-12-30T06:01:17-04:00",
  "municipios": {
   "alvaraes": {
    "origem": "reel",
@@ -46,8 +46,8 @@
   "barreirinha": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "benjamin_constant": {
    "origem": "reel",
@@ -76,8 +76,8 @@
   "borba": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "caapiranga": {
    "origem": "reel",
@@ -94,7 +94,13 @@
   "carauari": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-27",
+   "ultima": "2026-12-30",
+   "vezes": 2
+  },
+  "careiro_da_varzea": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-30",
    "vezes": 1
   },
   "coari": {
@@ -106,8 +112,8 @@
   "codajas": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "eirunepe": {
    "origem": "reel",
@@ -119,6 +125,12 @@
    "origem": "reel",
    "turno": "noite",
    "ultima": "2026-12-28",
+   "vezes": 1
+  },
+  "fonte_boa": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-30",
    "vezes": 1
   },
   "guajara": {
@@ -208,14 +220,14 @@
   "maraa": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "maues": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "nhamunda": {
    "origem": "reel",
@@ -262,8 +274,8 @@
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-29",
-   "vezes": 2
+   "ultima": "2026-12-30",
+   "vezes": 3
   },
   "sao_gabriel_da_cachoeira": {
    "origem": "reel",
@@ -297,9 +309,9 @@
   },
   "tapaua": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2026-12-30",
+   "vezes": 2
   },
   "tefe": {
    "origem": "reel",
