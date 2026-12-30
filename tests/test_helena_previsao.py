@@ -32,11 +32,10 @@ def test_rodizio_passa_pelos_62_municipios(tmp_path, monkeypatch):
     assert len(vistos) == 62
 
 
-def test_frases_de_chuva():
+def test_frases_narram_so_temperaturas():
     c = dict(mn=24, mx=32)
-    assert H.frase("Tefé", {**c, "mm": 4}).endswith("Deve chover.")
-    assert H.frase("Tefé", {**c, "mm": .4}).endswith("Quase não chove.")
-    assert H.frase("Tefé", {**c, "mm": 0}).endswith("Não deve chover.")
+    for mm in (0, .4, 4, 61):
+        assert H.frase("Tefé", {**c, "mm": mm}) == "Tefé: mínima de 24, máxima de 32 graus."
     assert H.mm_txt(.2) == "0,2 mm" and H.mm_txt(3.5) == "4 mm"
 
 
@@ -63,6 +62,6 @@ def test_enxugar_mantem_numeros_e_aviso():
     falas = [("gancho", "Veja a previsão desta segunda-feira em dez cidades do Amazonas. O INMET prevê aviso amarelo."),
              ("c0", H.frase("Tefé", dict(mn=24, mx=32, mm=4))), ("quadro", "Este é o resumo das dez cidades."), ("cta", H.CTA)]
     v = list(H.enxugar(falas, "curta"))
-    assert v[0][1][1] == "Tefé: mínima de 24, máxima de 32. Deve chover."
-    assert v[1][1][1] == "Tefé: 24 a 32 graus. Deve chover."
+    assert v[0][1][1] == "Tefé: mínima de 24, máxima de 32."
+    assert v[1][1][1] == "Tefé: 24 a 32 graus."
     assert all("aviso amarelo" in x[0][1] and x[-1][1] == H.CTA for x in v) and len(v) == 2

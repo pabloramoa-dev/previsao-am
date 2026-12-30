@@ -2,8 +2,8 @@
 
     python -m helena.previsao --turno manha|noite [--saida output]
 
-Formato aprovado pelo titular em 27/12/2026: para cada cidade, só mínima,
-máxima e se chove; os milímetros aparecem no mapa. Nenhuma cidade é fixa.
+Formato atualizado pelo titular em 30/12/2026: para cada cidade, narrar só
+mínima e máxima; a chuva continua na tela e na legenda. Nenhuma cidade é fixa.
 Manhã = previsão de HOJE; noite = previsão de AMANHÃ. Fonte: MET Norway.
 """
 from __future__ import annotations
@@ -119,8 +119,7 @@ def deste(d: date) -> str:
 
 
 def frase(nome, c):
-    chuva = "Deve chover." if c["mm"] >= 1 else "Quase não chove." if c["mm"] >= .1 else "Não deve chover."
-    return f"{nome}: mínima de {c['mn']}, máxima de {c['mx']} graus. {chuva}"
+    return f"{nome}: mínima de {c['mn']}, máxima de {c['mx']} graus."
 
 
 def mm_txt(v):
@@ -132,7 +131,7 @@ def lista(xs):
 
 
 def enxugar(falas, atencao_curta=None):
-    """Versões cada vez mais curtas do roteiro; mínima, máxima, chuva e aviso ficam."""
+    """Versões cada vez mais curtas do roteiro; mínima, máxima e aviso ficam."""
     a = [(k, re.sub(r"^Veja a previsão", "Previsão", x) if k == "gancho" else re.sub(r"^Este é o resumo", "Resumo", x) if k == "quadro"
           else x.replace(" graus.", ".") if re.match(r"c\d+$", k) else x) for k, x in falas]
     b = [(k, re.sub(r"mínima de (-?\d+), máxima de (-?\d+)\.", r"\1 a \2 graus.", x)) for k, x in a]
