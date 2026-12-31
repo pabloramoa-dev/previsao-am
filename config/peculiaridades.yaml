@@ -16,12 +16,12 @@ frases:
   meses: [11, 12, 1, 2, 3, 4, 5]
   regioes: [Grande Manaus]
   chuva_mm: 20
-  fala: "Em Manaus, chuva forte costuma encher os igarapés e alagar ruas. Não atravesse área alagada."
+  fala: "Em Manaus, chuva forte costuma encher os igarapés e alagar ruas."
 - id: manaus_rio_negro
   meses: [4, 5, 6, 7]
   regioes: [Grande Manaus]
   chuva_mm: 5
-  fala: "Em Manaus, o Rio Negro costuma chegar ao ponto mais alto perto de junho. Quem mora na beira deve acompanhar o nível."
+  fala: "Em Manaus, o Rio Negro costuma chegar ao ponto mais alto perto de junho."
 - id: manaus_calor
   meses: [8, 9, 10]
   regioes: [Grande Manaus]
@@ -31,63 +31,63 @@ frases:
   meses: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   regioes: [Grande Manaus, Região de Coari, Médio Solimões, Médio Amazonas, Baixo Amazonas]
   vento_kmh: 30
-  fala: "Com vento forte, o rio faz banzeiro. Confirme a saída do barco antes de viajar."
+  fala: "Vento forte pode provocar banzeiro nos rios."
 - id: solimoes_enchente
   meses: [1, 2, 3, 4, 5, 6]
   regioes: [Região de Coari, Médio Solimões]
   chuva_mm: 15
-  fala: "No Solimões, a água costuma subir até o meio do ano. Quem mora na várzea deve acompanhar o nível do rio."
+  fala: "No Solimões, a água costuma subir até o meio do ano."
 - id: alto_solimoes_enchente
   meses: [12, 1, 2, 3, 4, 5]
   regioes: [Alto Solimões]
   chuva_mm: 15
-  fala: "No Alto Solimões, é a época da enchente: quem mora na beira deve acompanhar o nível do rio."
+  fala: "No Alto Solimões, é a época da enchente."
 - id: alto_solimoes_fuso
   meses: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   regioes: [Alto Solimões]
   chuva_mm: 5
-  fala: "Em Tabatinga e cidades vizinhas, o relógio marca uma hora a menos que em Manaus: ajuste o horário da chuva."
+  fala: "Em Tabatinga e cidades vizinhas, o relógio marca uma hora a menos que em Manaus."
 - id: alto_rio_negro
   meses: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   regioes: [Alto Rio Negro]
   chuva_mm: 10
-  fala: "No Alto Rio Negro, chove em todas as épocas do ano. Em {cidade}, saia com proteção."
+  fala: "No Alto Rio Negro, chove em todas as épocas do ano."
 - id: jurua_enchente
   meses: [12, 1, 2, 3, 4]
   regioes: [Vale do Juruá]
   chuva_mm: 15
-  fala: "No Vale do Juruá, é a época da enchente. Com chuva em {cidade}, acompanhe o nível do rio."
+  fala: "No Vale do Juruá, é a época da enchente, com chuva prevista em {cidade}."
 - id: purus_enchente
   meses: [12, 1, 2, 3, 4]
   regioes: [Vale do Purus]
   chuva_mm: 15
-  fala: "No Vale do Purus, é a época da enchente. Com chuva em {cidade}, acompanhe o nível do rio."
+  fala: "No Vale do Purus, é a época da enchente, com chuva prevista em {cidade}."
 - id: madeira_enchente
   meses: [12, 1, 2, 3, 4]
   regioes: [Vale do Madeira]
   chuva_mm: 15
-  fala: "No Vale do Madeira, a água costuma subir até perto de abril. Quem mora na beira deve acompanhar o nível do rio."
+  fala: "No Vale do Madeira, a água costuma subir até perto de abril."
 - id: friagem
   meses: [5, 6, 7, 8, 9]
   regioes: [Vale do Juruá, Vale do Purus, Vale do Madeira]
   min_ate_c: 19
-  fala: "No sul do Amazonas, é a época da friagem, e {cidade} sente: separe um agasalho."
+  fala: "No sul do Amazonas, é a época da friagem, e {cidade} sente."
 - id: sul_seca
   meses: [7, 8, 9]
   regioes: [Vale do Purus, Vale do Madeira]
   seco: true
   max_c: 33
-  fala: "No sul do Amazonas, é a época da seca: não use fogo para limpar terreno."
+  fala: "No sul do Amazonas, é a época da seca."
 - id: varzea_cheia
   meses: [4, 5, 6, 7]
   regioes: [Médio Amazonas, Baixo Amazonas]
   chuva_mm: 10
-  fala: "Entre Itacoatiara e Parintins, é a época da várzea cheia: acompanhe o nível do rio."
+  fala: "Entre Itacoatiara e Parintins, é a época da várzea cheia."
 - id: vazante
   meses: [9, 10, 11]
   regioes: [Região de Coari, Médio Solimões, Alto Solimões]
   max_c: 32
-  fala: "No Solimões, é a época da vazante: o canal do rio fica mais raso. Confirme a viagem de barco."
+  fala: "No Solimões, é a época da vazante, quando o canal do rio costuma ficar mais raso."
 - id: inverno
   meses: [12, 1, 2, 3, 4, 5]
   regioes: []
