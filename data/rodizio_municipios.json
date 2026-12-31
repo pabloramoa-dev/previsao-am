@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T18:00:57-04:00",
+ "atualizado_em": "2026-12-31T06:01:11-04:00",
  "municipios": {
   "alvaraes": {
    "origem": "reel",
@@ -16,8 +16,8 @@
   "anama": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "ultima": "2026-12-31",
+   "vezes": 2
   },
   "anori": {
    "origem": "reel",
@@ -27,8 +27,14 @@
   },
   "apui": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-29",
+   "turno": "manha",
+   "ultima": "2026-12-31",
+   "vezes": 2
+  },
+  "atalaia_do_norte": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-31",
    "vezes": 1
   },
   "autazes": {
@@ -129,9 +135,9 @@
   },
   "envira": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2026-12-31",
+   "vezes": 2
   },
   "fonte_boa": {
    "origem": "reel",
@@ -267,8 +273,14 @@
   },
   "pauini": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-29",
+   "turno": "manha",
+   "ultima": "2026-12-31",
+   "vezes": 2
+  },
+  "presidente_figueiredo": {
+   "origem": "reel",
+   "turno": "manha",
+   "ultima": "2026-12-31",
    "vezes": 1
   },
   "rio_preto_da_eva": {
@@ -280,8 +292,8 @@
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 3
+   "ultima": "2026-12-31",
+   "vezes": 4
   },
   "santo_antonio_do_ica": {
    "origem": "reel",
@@ -303,9 +315,9 @@
   },
   "sao_sebastiao_do_uatuma": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2026-12-31",
+   "vezes": 2
   },
   "silves": {
    "origem": "reel",
@@ -340,8 +352,8 @@
   "uarini": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "ultima": "2026-12-31",
+   "vezes": 2
   },
   "urucara": {
    "origem": "reel",
@@ -351,9 +363,9 @@
   },
   "urucurituba": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2026-12-31",
+   "vezes": 2
   }
  },
  "versao": 1
