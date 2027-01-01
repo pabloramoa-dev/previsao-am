@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2027-01-01T06:01:24-04:00",
+ "atualizado_em": "2027-01-01T18:00:48-04:00",
  "municipios": {
   "alvaraes": {
    "origem": "reel",
@@ -46,8 +46,8 @@
   "barcelos": {
    "origem": "reel",
    "turno": "noite",
-   "ultima": "2026-12-31",
-   "vezes": 3
+   "ultima": "2027-01-02",
+   "vezes": 4
   },
   "barreirinha": {
    "origem": "reel",
@@ -64,26 +64,26 @@
   "beruri": {
    "origem": "reel",
    "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 1
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "boa_vista_do_ramos": {
    "origem": "reel",
    "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 1
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "boca_do_acre": {
    "origem": "reel",
    "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "borba": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "turno": "noite",
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "caapiranga": {
    "origem": "reel",
@@ -99,9 +99,9 @@
   },
   "carauari": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "turno": "noite",
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "careiro": {
    "origem": "reel",
@@ -214,8 +214,8 @@
   "manacapuru": {
    "origem": "reel",
    "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "manaquiri": {
    "origem": "reel",
@@ -237,15 +237,15 @@
   },
   "maraa": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "turno": "noite",
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "maues": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "turno": "noite",
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "nhamunda": {
    "origem": "reel",
@@ -333,9 +333,9 @@
   },
   "tabatinga": {
    "origem": "reel",
-   "turno": "manha",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "noite",
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "tapaua": {
    "origem": "reel",
