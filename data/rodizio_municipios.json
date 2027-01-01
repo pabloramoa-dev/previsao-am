@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-31T18:01:05-04:00",
+ "atualizado_em": "2027-01-01T06:01:24-04:00",
  "municipios": {
   "alvaraes": {
    "origem": "reel",
@@ -87,9 +87,9 @@
   },
   "caapiranga": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-29",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "canutama": {
    "origem": "reel",
@@ -172,14 +172,14 @@
   "itacoatiara": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-29",
-   "vezes": 1
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "itamarati": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-29",
-   "vezes": 1
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "itapiranga": {
    "origem": "reel",
@@ -196,8 +196,8 @@
   "jurua": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-29",
-   "vezes": 1
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "jutai": {
    "origem": "reel",
@@ -226,14 +226,14 @@
   "manaus": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-27",
-   "vezes": 1
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "manicore": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "turno": "manha",
+   "ultima": "2027-01-01",
+   "vezes": 3
   },
   "maraa": {
    "origem": "reel",
@@ -298,8 +298,8 @@
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-31",
-   "vezes": 4
+   "ultima": "2027-01-01",
+   "vezes": 5
   },
   "santo_antonio_do_ica": {
    "origem": "reel",
@@ -340,8 +340,8 @@
   "tapaua": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "ultima": "2027-01-01",
+   "vezes": 3
   },
   "tefe": {
    "origem": "reel",
@@ -351,9 +351,9 @@
   },
   "tonantins": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "uarini": {
    "origem": "reel",
@@ -363,9 +363,9 @@
   },
   "urucara": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-29",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-01",
+   "vezes": 2
   },
   "urucurituba": {
    "origem": "reel",
