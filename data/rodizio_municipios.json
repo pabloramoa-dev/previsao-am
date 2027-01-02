@@ -1,11 +1,11 @@
 {
- "atualizado_em": "2027-01-01T18:00:48-04:00",
+ "atualizado_em": "2027-01-02T06:00:53-04:00",
  "municipios": {
   "alvaraes": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "amatura": {
    "origem": "reel",
@@ -28,8 +28,8 @@
   "apui": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-31",
-   "vezes": 2
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "atalaia_do_norte": {
    "origem": "reel",
@@ -40,8 +40,8 @@
   "autazes": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-28",
-   "vezes": 1
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "barcelos": {
    "origem": "reel",
@@ -52,8 +52,8 @@
   "barreirinha": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "benjamin_constant": {
    "origem": "reel",
@@ -124,8 +124,8 @@
   "codajas": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-30",
-   "vezes": 2
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "eirunepe": {
    "origem": "reel",
@@ -147,9 +147,9 @@
   },
   "guajara": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "humaita": {
    "origem": "reel",
@@ -201,9 +201,9 @@
   },
   "jutai": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-29",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "labrea": {
    "origem": "reel",
@@ -280,8 +280,8 @@
   "pauini": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2026-12-31",
-   "vezes": 2
+   "ultima": "2027-01-02",
+   "vezes": 3
   },
   "presidente_figueiredo": {
    "origem": "reel",
@@ -298,8 +298,8 @@
   "santa_isabel_do_rio_negro": {
    "origem": "reel",
    "turno": "manha",
-   "ultima": "2027-01-01",
-   "vezes": 5
+   "ultima": "2027-01-02",
+   "vezes": 6
   },
   "santo_antonio_do_ica": {
    "origem": "reel",
@@ -327,9 +327,9 @@
   },
   "silves": {
    "origem": "reel",
-   "turno": "noite",
-   "ultima": "2026-12-30",
-   "vezes": 1
+   "turno": "manha",
+   "ultima": "2027-01-02",
+   "vezes": 2
   },
   "tabatinga": {
    "origem": "reel",
