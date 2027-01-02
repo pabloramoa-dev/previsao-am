@@ -213,7 +213,7 @@ def main():
     ap.add_argument("--turno", choices=("manha", "noite"), required=True)
     ap.add_argument("--saida", default="output")
     a = ap.parse_args()
-    from . import estudio
+    from . import capa as manchete, estudio
     agora = datetime.now(estado.fuso())
     locais = [x for x in yaml.safe_load((RAIZ / "config/locais.yaml").read_text(encoding="utf-8"))["locations"] if x["type"] == "city"]
     nomes = {x["id"]: x["name"] for x in locais}
@@ -238,6 +238,11 @@ def main():
     aviso_feito = [dict(fala=falas[0][1], dados={"fonte_painel": "INMET"} if aviso and not aviso[2] else {})]
     if confirmacao:
         falas = [(k, x + " " + confirmacao["fala"]) if k == "quadro" else (k, x) for k, x in falas]
+    chave = f"{alvo.isoformat()}:{a.turno}"
+    try:            # capa com o fato do dia; sem ela, vale a capa antiga
+        ed["capa"] = manchete.da_edicao(chave, fila, nomes, series, json.loads(HORAS.read_text(encoding="utf-8")) if HORAS.exists() else {}, cid, alvo, a.turno)
+    except Exception as erro:
+        print(f"[capa] manchete não aplicada ({erro!r}); capa antiga")
     HORAS.write_text(json.dumps(series, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -270,7 +275,15 @@ def main():
         fx = [("tone-step-1", .05, .3)] + [("whoosh-medium-soft", t[k] - .25, .22) for k in ed["foco"]] + [("pop-small-in", t["quadro"], .4), ("whoosh-medium-soft", t["cta"] + .3, .22)]
         estudio.mixar(tmp / "mudo.mp4", tmp / "voz.wav", estudio.SONS / "trilha_komiku_sunset_on_the_beach.ogg", .16, fx, tl["D"], saida / "REEL.mp4")
         capa = seg[0]["ini"] + 2.6
-        estudio.foto(pagina, capa, saida / "CAPA.jpg")
+        try:
+            if not ed.get("capa"):
+                raise ValueError("sem manchete")
+            # Helena alterna a pose de um dia para o outro.
+            estudio.foto(pagina, capa if alvo.toordinal() % 2 else .2, saida / "CAPA.jpg", "capa_manchete.js")
+            manchete.registrar(chave, ed["capa"])
+        except Exception as erro:
+            print(f"[capa] capa antiga ({erro!r})")
+            estudio.foto(pagina, capa, saida / "CAPA.jpg")
     (saida / "capa_ms.txt").write_text(str(int(capa * 1000)))
     legenda = pc.na_legenda(legenda, confirmacao) if confirmacao else legenda
     (saida / "LEGENDA.txt").write_text(legenda, encoding="utf-8")

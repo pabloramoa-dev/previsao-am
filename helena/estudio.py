@@ -121,8 +121,8 @@ def gravar(pagina: Path, tl: dict, mudo: Path):
     subprocess.run(["node", str(RAIZ / "helena/render.mjs"), str(pagina), str(tl["N"]), str(mudo)], check=True, cwd=RAIZ)
 
 
-def foto(pagina: Path, t: float, destino: Path):
-    subprocess.run(["node", str(RAIZ / "helena/render.mjs"), "--foto", str(pagina), str(t), str(destino)], check=True, cwd=RAIZ)
+def foto(pagina: Path, t: float, destino: Path, capa: str = "capa.js"):
+    subprocess.run(["node", str(RAIZ / "helena/render.mjs"), "--foto", str(pagina), str(t), str(destino), capa], check=True, cwd=RAIZ)
 
 
 def mixar(mudo: Path, voz: Path, fundo: Path, volume: float, efeitos, d: float, saida: Path, laco=True):
