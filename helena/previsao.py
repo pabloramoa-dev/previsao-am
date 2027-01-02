@@ -2,8 +2,9 @@
 
     python -m helena.previsao --turno manha|noite [--saida output]
 
-Formato atualizado pelo titular em 30/12/2026: para cada cidade, narrar só
-mínima e máxima; a chuva continua na tela e na legenda. Nenhuma cidade é fixa.
+Formato aprovado pelo titular em 01/01/2027: fala curta ("Tefé: 24 a 32 graus."),
+cada número acende quando é dito e o resumo fica na tela até o fim; a chuva
+continua na tela e na legenda. Nenhuma cidade é fixa.
 Manhã = previsão de HOJE; noite = previsão de AMANHÃ. Fonte: MET Norway.
 """
 from __future__ import annotations
@@ -119,7 +120,7 @@ def deste(d: date) -> str:
 
 
 def frase(nome, c):
-    return f"{nome}: mínima de {c['mn']}, máxima de {c['mx']} graus."
+    return f"{nome}: {c['mn']} a {c['mx']} graus."
 
 
 def mm_txt(v):
@@ -132,9 +133,8 @@ def lista(xs):
 
 def enxugar(falas, atencao_curta=None):
     """Versões cada vez mais curtas do roteiro; mínima, máxima e aviso ficam."""
-    a = [(k, re.sub(r"^Veja a previsão", "Previsão", x) if k == "gancho" else re.sub(r"^Este é o resumo", "Resumo", x) if k == "quadro"
-          else x.replace(" graus.", ".") if re.match(r"c\d+$", k) else x) for k, x in falas]
-    b = [(k, re.sub(r"mínima de (-?\d+), máxima de (-?\d+)\.", r"\1 a \2 graus.", x)) for k, x in a]
+    a = [(k, re.sub(r"^Este é o resumo", "Resumo", x) if k == "quadro" else x) for k, x in falas]
+    b = [(k, x.replace(" graus.", ".") if re.match(r"c\d+$", k) else x) for k, x in a]
     yield a
     yield b
     if atencao_curta and b[0][0] == "atencao":
@@ -173,6 +173,9 @@ def edicao(turno, agora, nomes, regioes, series, atualizado, aviso=None):
     qtd = {8: "oito", 9: "nove", 10: "dez"}[n]
     fortes = sorted(((v["mm"], nomes[i]) for i, v in dados.items() if v["mm"] >= CHUVA_ATENCAO), reverse=True)[:3]
     quando = "hoje" if turno == "manha" else "amanhã"
+    # Extremos do estado inteiro (todas as cidades com dados), não só das dez.
+    menor, maior = min(v["mn"] for v in dados.values()), max(v["mx"] for v in dados.values())
+    dia_txt = "Hoje" if turno == "manha" else DIAS[alvo.weekday()].capitalize()
     falas = []
     titulo_at = ""
     if aviso and not aviso[2]:            # laranja ou vermelho do INMET abre o vídeo da noite
@@ -183,7 +186,7 @@ def edicao(turno, agora, nomes, regioes, series, atualizado, aviso=None):
         falas.append(("atencao", f"Se você mora em {lista(ns)}, preste atenção! A previsão para {quando} é de até {arred(fortes[0][0])} milímetros de chuva."))
         titulo_at = f"<em>ATENÇÃO</em><br><span style='font-size:{78 if len(ns) > 1 else 100}px'>{'<br>'.join(x.upper() for x in ns)}</span><br>ATÉ {arred(fortes[0][0])} MM"
     else:   # com chuva forte, a atenção já é a abertura
-        falas.append(("gancho", f"Veja a previsão {deste(alvo)} em {qtd} cidades do Amazonas."))
+        falas.append(("gancho", f"{dia_txt} no Amazonas: de {menor} a {maior} graus."))
     if aviso and aviso[2]:                # só amarelo: menção breve na abertura
         falas[0] = (falas[0][0], falas[0][1] + " " + aviso[0])
     falas += [(k, frase(nome, cid[nome])) for k, nome in foco.items()]
@@ -192,7 +195,7 @@ def edicao(turno, agora, nomes, regioes, series, atualizado, aviso=None):
     at = datetime.fromisoformat(atualizado.replace("Z", "+00:00")).astimezone(estado.fuso())
     curto = DIAS[alvo.weekday()].split("-")[0].upper()
     exemplo = next((nomes[i] for i in ("maues", "tefe", "coari", "parintins") if nomes.get(i) and nomes[i] not in cid), "Tefé")
-    ed = dict(turno=turno, foco=foco, titulo=f"PREVISÃO DE<br><em>{'HOJE' if turno == 'manha' else 'AMANHÃ'}</em> EM {n}<br>CIDADES DO AM", titulo_atencao=titulo_at,
+    ed = dict(turno=turno, foco=foco, titulo=f"{dia_txt.upper()}<br>NO AMAZONAS<br><em style='font-size:190px;line-height:1.05'>{menor}° A {maior}°</em>", titulo_atencao=titulo_at,
               barra=f"{'HOJE' if turno == 'manha' else 'AMANHÃ'} · {curto}, {alvo:%d/%m}", cab_tabela=f"{'HOJE' if turno == 'manha' else 'AMANHÃ'}, {alvo:%d/%m}",
               exemplo=f"Minha cidade é {exemplo}",
               fonte=f"Dados: MET Norway, atualizados {at:%d/%m}, {at:%H}h{at:%M} · Horários de Manaus")
@@ -264,7 +267,7 @@ def main():
         pagina = estudio.montar_pagina(tmp, "previsao", tl, ed)
         estudio.gravar(pagina, tl, tmp / "mudo.mp4")
         t = {s["id"]: s["ini"] for s in seg}
-        fx = [("tone-step-1", .05, .3)] + [("whoosh-medium-soft", t[k] - .25, .22) for k in ed["foco"]] + [("pop-small-in", t["quadro"], .4), ("whoosh-medium-soft", t["cta"] + .8, .22)]
+        fx = [("tone-step-1", .05, .3)] + [("whoosh-medium-soft", t[k] - .25, .22) for k in ed["foco"]] + [("pop-small-in", t["quadro"], .4), ("whoosh-medium-soft", t["cta"] + .3, .22)]
         estudio.mixar(tmp / "mudo.mp4", tmp / "voz.wav", estudio.SONS / "trilha_komiku_sunset_on_the_beach.ogg", .16, fx, tl["D"], saida / "REEL.mp4")
         capa = seg[0]["ini"] + 2.6
         estudio.foto(pagina, capa, saida / "CAPA.jpg")

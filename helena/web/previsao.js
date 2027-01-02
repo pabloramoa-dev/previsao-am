@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),S=TL.seg,cv=$('#map').getContext('2d');
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},out=x=>1-Math.pow(1-cl(x),3),mix=(a,b,k)=>a+(b-a)*k;
 const back=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const st=id=>S[id][0]-.12+(id=='cta'?1.0:0);
+const st=id=>S[id][0]-.12+(id=='cta'?.3:0);
 const FOCO=ED.foco,OR=Object.keys(FOCO),P0=OR[0],DIA=ED.turno=='manha',M={};MAPA.M.forEach(m=>M[m.n]=m);
 const ZN={grande_manaus:'GRANDE MANAUS',medio_amazonas:'MÉDIO AMAZONAS',baixo_amazonas:'BAIXO AMAZONAS',vale_do_madeira:'VALE DO MADEIRA',vale_do_purus:'VALE DO PURUS',regiao_de_coari:'REGIÃO DE COARI',medio_solimoes:'MÉDIO SOLIMÕES',alto_rio_negro:'ALTO RIO NEGRO',alto_solimoes:'ALTO SOLIMÕES',vale_do_jurua:'VALE DO JURUÁ'};
 // ---------- câmera do mapa: lon, lat, escala px/grau, y do foco
@@ -36,18 +36,22 @@ function gotas(n,t,int){const seco=int<2;const[x,y]=pr(M[n].lon,M[n].lat);cv.sav
  cv.globalAlpha=1;if(seco){cv.save();cv.translate(nx+34,ny-44);cv.rotate(t*.35);cv.strokeStyle=cv.fillStyle='#ffc93c';cv.lineWidth=8;for(let i=0;i<10;i++){cv.rotate(Math.PI/5);cv.beginPath();cv.moveTo(0,50);cv.lineTo(0,66);cv.stroke()}cv.beginPath();cv.arc(0,0,40,0,7);cv.fill();cv.restore()}if(int>=0)for(const[f,o]of[['#b9cdd6',6],['#f4f8f9',0]]){cv.fillStyle=f;cv.beginPath();cv.arc(nx-48,ny+o,32,0,7);cv.arc(nx,ny-22+o,46,0,7);cv.arc(nx+50,ny+o,34,0,7);cv.fill();cv.fillRect(nx-50,ny-4+o,100,36)}
  cv.restore()}
 function pins(t){const c=cur(t),f=FOCO[c],des=OR.map(k=>FOCO[k]);TD.forEach((n,k)=>{const e=M[n].el;let v=0,on=n==f;const i=des.indexOf(n);
-  if((c=='gancho'||c=='atencao')&&i>=0)v=back((t-1.2-i*.17)/.4);else if(on)v=back((t-st(c)-.35)/.35);else if(c=='cta')v=.62*back((t-st('cta')-.2-(k*37%62)*.018)/.35);
+  if((c=='gancho'||c=='atencao')&&i>=0)v=back((t-1.2-i*.17)/.4);else if(on)v=back((t-st(c)-.35)/.35);if(c=='cta')v=0;
   const[x,y]=pr(M[n].lon,M[n].lat);e.style.display=v>0.01?'':'none';e.style.transform=`translate(${x}px,${y}px) scale(${v})`;
   e.classList.toggle('on',on);e.children[1].style.display=on?'':'none'});
  if(f&&t>st(c)+.45)gotas(f,t,TL.cid[f].mm<.1?-1:TL.cid[f].mm<1?0:Math.min(34,Math.round(7+TL.cid[f].mm*.8)))}
 // ---------- cartões
+// Hora em que cada número é falado: o cartão acende junto com a voz.
+const NUM={};OR.forEach(k=>{const[a,b]=S[k],w=TL.W.flat().filter(x=>x.s>=a-.01&&x.s<b&&/^-?\d+\D*$/.test(x.w));NUM[k]=w.length>1?[w[0].s,w.at(-1).s]:[a+.5,a+1]});
+const caixa=(cl_,rot,v,t,t0,t1)=>{const a=out((t-t0+.06)/.22),on=t>=t0-.06&&t<t1,z=1+.07*Math.sin(Math.PI*cl((t-t0+.06)/.3));
+ return`<div class="${cl_}${on?' fala':''}" style="transform:scale(${z});filter:saturate(${mix(.45,1,a)}) brightness(${mix(.72,1,a)})"><small>${rot}</small><strong style="display:block;opacity:${a};transform:translateY(${(1-a)*34}px)">${v}°</strong></div>`};
 const vir=x=>x.toFixed(1).replace('.',',');
 function cards(t){const c=cur(t),f=FOCO[c],K=$('#card');K.style.display=f?'':'none';
  if(f){const d=TL.cid[f],u=t-st(c)-.15,a=out(u/.4),q=out((u-.15)/.6);K.style.opacity=a;K.style.transform=`translateY(${(1-a)*60}px)`;
-  const cv=d.mm>=1,zero=d.mm<.1;K.innerHTML=`<h2>${f}</h2><div class="g"><div class="mi"><small>MÍNIMA</small><strong>${Math.round(mix(d.mn-6,d.mn,q))}°</strong></div><div class="ma"><small>MÁXIMA</small><strong>${Math.round(mix(d.mx-6,d.mx,q))}°</strong></div><div class="cv ${cv?'':'n'}"><small>CHUVA</small><strong>${cv?'CHOVE':zero?'NÃO<br>CHOVE':'QUASE<br>NÃO CHOVE'}</strong></div></div>`}
- const T=$('#tab'),v=c=='quadro';T.style.display=v?'':'none';if(v){const u=t-st('quadro');T.querySelectorAll('.r').forEach((e,i)=>{const a=out((u-i*.05)/.3);e.style.opacity=a;e.style.transform=`translateX(${(1-a)*-50}px)`});T.style.opacity=out(u/.25)}
+  const cv=d.mm>=1,zero=d.mm<.1;K.innerHTML=`<h2>${f}</h2><div class="g">${caixa('mi','MÍNIMA',d.mn,t,NUM[c][0],NUM[c][1]-.06)}${caixa('ma','MÁXIMA',d.mx,t,NUM[c][1],S[c][1]+.1)}<div class="cv ${cv?'':'n'}"><small>CHUVA</small><strong>${cv?'CHOVE':zero?'NÃO<br>CHOVE':'QUASE<br>NÃO CHOVE'}</strong></div></div>`}
+ const T=$('#tab'),v=c=='quadro'||c=='cta';T.style.display=v?'':'none';if(v){const u=t-st('quadro');T.querySelectorAll('.r').forEach((e,i)=>{const a=out((u-i*.05)/.3);e.style.opacity=a;e.style.transform=`translateX(${(1-a)*-50}px)`});T.style.opacity=out(u/.25);const e=ez((t-st('cta'))/.45);T.style.transformOrigin='50% 0';T.style.transform=`scale(${mix(1,.9,e)})`;const li=Math.floor((u-.55)/((TL.D-st('quadro')-1.1)/OR.length));T.querySelectorAll('.r:not(.h)').forEach((r,i)=>r.classList.toggle('t',i==li))}
  const g=$('#gan'),b=1-ez((t-st(P0)+.25)/.25);g.style.display=b>0?'':'none';g.style.opacity=b;const at=c=='atencao';if(g.dataset.m!=String(at)){g.dataset.m=at;g.innerHTML=at?ED.titulo_atencao:ED.titulo}g.style.transform=`scale(${mix(1.06,1,out(t/.4))})`;g.style.transformOrigin='0 0';
- const ct=$('#cta'),w=t-st('cta')-.9;ct.style.display=c=='cta'&&w>0?'':'none';ct.style.transform=`translateY(${(1-back(w/.4))*80}px)`;ct.style.opacity=cl(w/.2);
+ const ct=$('#cta'),w=t-st('cta')-.15;ct.style.display=c=='cta'&&w>0?'':'none';ct.style.transform=`translateY(${(1-back(w/.4))*80}px)`;ct.style.opacity=cl(w/.2);
  const txt=ED.exemplo,nn=Math.floor(cl((w-.6)/1.5)*txt.length);ct.firstChild.textContent=nn?txt.slice(0,nn)+(t*2%1<.5?'|':''):'Adicione um comentário...';ct.firstChild.style.color=nn?'':'#7b8a89'}
 $('#tab').innerHTML='<div class="r h"><span>'+ED.cab_tabela+'</span><span>MÍN.</span><span>MÁX.</span><span>CHUVA</span></div>'+OR.map(k=>FOCO[k]).map(n=>`<div class="r"><span>${n}</span><span class="a">${TL.cid[n].mn}°</span><span class="b">${TL.cid[n].mx}°</span><span>${mmt(TL.cid[n].mm)}</span></div>`).join('');
 // ---------- Helena
@@ -92,7 +96,7 @@ const pose=t=>{let i=0;while(i<POSE.length-2&&POSE[i+1][0]<=t)i++;const a=POSE[i
 const PISCA=[...[...Array(60)].map((_,i)=>1.1+i*2.9+(i*37%10)*.09)];
 function helena(t){const f=Math.min(TL.N-1,Math.round(t*TL.fps)),amp=TL.amp[f]||0;
  const g=1-ez((t-st(P0)+.2)/.7),q=ez((t-st('cta')+.1)/.6);
- const x=mix(mix(765,540,g),600,q),y=mix(1330,1290,g),s=mix(.92,1.06,g);
+ const x=mix(mix(765,540,g),600,q),y=mix(mix(1330,1290,g),1392,q),s=mix(.92,1.06,g);
  const r=Math.sin(t*1.7)*3,p=pose(t);$('#corpo').setAttribute('transform',`translate(${x+Math.sin(t*.8)*4},${y+r*.6}) scale(${s})`);
  $('#cab_').setAttribute('transform',`rotate(${Math.sin(t*1.15)*1.4-p*2.6+amp*.8} 0 -70) translate(${-p*3},${-amp*2.5})`);
  const pk=PISCA.some(b=>t>=b&&t<b+.13)?1:0,gx=-p*5*(Math.sin(t*1.3)>-.2?1:.2);

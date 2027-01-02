@@ -38,6 +38,35 @@ def narrar(falas, destino: Path, velocidade=1.08, pausas=None):
     return seg
 
 
+UNI = "zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove".split()
+DEZ = ["", "", "vinte", "trinta", "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa"]
+
+
+def silabas(w):
+    """Sílabas aproximadas da palavra COMO É FALADA: "34" conta "trinta e quatro"."""
+    m = re.match(r"-?(\d{1,2})\D*$", w)
+    if m:
+        n = int(m[1])
+        w = UNI[n] if n < 20 else DEZ[n // 10] + (" e " + UNI[n % 10] if n % 10 else "")
+    return len(re.findall("[aeiouáéíóúâêôãõ]+", w.lower())) or (2 if w[0].isdigit() else 1)
+
+
+def fim_da_pausa(x, sr, a, b):
+    """Maior silêncio da voz entre a e b: (início, fim) ou None."""
+    passo = int(.01 * sr)
+    i0 = int(a * sr)
+    q = [np.sqrt(np.mean(x[i:i + passo] ** 2)) < .012 for i in range(i0, int(b * sr) - passo, passo)]
+    melhor, k = (0, 0), 0
+    while k < len(q):
+        j = k
+        while j < len(q) and q[j]:
+            j += 1
+        if j - k > melhor[1] - melhor[0]:
+            melhor = (k, j)
+        k = max(j, k + 1)
+    return (a + melhor[0] * .01, a + melhor[1] * .01) if melhor[1] - melhor[0] >= 4 else None
+
+
 def linha_do_tempo(seg, voz: Path, cauda=1.3):
     x, sr = sf.read(voz)
     d = seg[-1]["fim"] + cauda
@@ -51,7 +80,7 @@ def linha_do_tempo(seg, voz: Path, cauda=1.3):
     grupos = []
     for g in seg:
         ws = g["texto"].split()
-        pesos = [((len(re.findall("[aeiouáéíóúâêôãõ]", w.lower())) or (2 if w[0].isdigit() else 1)),
+        pesos = [(silabas(w),
                   1.4 if w[-1] in ".?:!" and i < len(ws) - 1 else .7 if w[-1] == "," else 0) for i, w in enumerate(ws)]
         t, u = g["ini"], (g["fim"] - g["ini"]) / sum(a + b for a, b in pesos)
         c, meus = [], []
@@ -66,6 +95,17 @@ def linha_do_tempo(seg, voz: Path, cauda=1.3):
                 c = []
         if c:
             meus.append(c)
+        # Cidade: o primeiro número começa no fim da pausa real depois do nome.
+        todas = [z for c in meus for z in c]
+        j = next((i for i, z in enumerate(todas) if z["w"][:1].isdigit()), 0) if re.match(r"c\d+$", g["id"]) else 0
+        if j:
+            t0 = todas[j]["s"]
+            p = fim_da_pausa(x, sr, max(g["ini"] + .15, t0 - .6), min(g["fim"] - .5, t0 + .5))
+            if p:
+                for i, z in enumerate(todas):
+                    de, ate, para, fim = (g["ini"], t0, g["ini"], p[0]) if i < j else (t0, g["fim"], p[1], g["fim"])
+                    f = lambda v: round(para + (min(v, ate) - de) * (fim - para) / (ate - de), 3)
+                    z["s"], z["e"] = f(z["s"]), f(z["e"])
         grupos += meus
     return dict(D=d, N=n, fps=FPS, amp=amp, seg={g["id"]: [g["ini"], g["fim"]] for g in seg}, W=grupos)
 
